@@ -30,6 +30,34 @@ try {
   assert.equal(await page.locator('.level-filter [aria-pressed=true]').count(),2);
 
   await page.goto(base + '#/settings');
+  const appearance = page.locator('select').filter({ has:page.locator('option[value=system]') });
+  async function checkTheme(mode, scheme) {
+    if (await appearance.inputValue() !== mode) await appearance.selectOption(mode);
+    const result = await page.evaluate(() => {
+      const style = getComputedStyle(document.documentElement);
+      function luminance(token) {
+        const hex = style.getPropertyValue(token).trim().slice(1);
+        const channels = hex.match(/../g).map(channel => parseInt(channel, 16) / 255)
+          .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+      }
+      const ratios = ['--text', '--muted', '--accent', '--danger'].flatMap(ink =>
+        ['--bg', '--card', '--soft'].map(surface => {
+          const values = [luminance(ink), luminance(surface)];
+          return (Math.max(...values) + 0.05) / (Math.min(...values) + 0.05);
+        }));
+      return { scheme:style.colorScheme, minimum:Math.min(...ratios) };
+    });
+    assert.equal(result.scheme, scheme);
+    assert.ok(result.minimum >= 4.5, 'Theme text contrast must be at least 4.5:1');
+  }
+  await checkTheme('light', 'light');
+  await checkTheme('dark', 'dark');
+  await page.emulateMedia({ colorScheme:'dark' });
+  await checkTheme('system', 'dark');
+  await page.emulateMedia({ colorScheme:'light' });
+  await checkTheme('system', 'light');
+
   const resource = name => page.locator('.resource-row').filter({ hasText:name });
   const installed = name => resource(name).getByText('Available offline');
   await resource('Chinese–English dictionary').getByRole('button',{ name:'Download',exact:true }).click();
