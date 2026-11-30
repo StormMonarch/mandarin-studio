@@ -22,7 +22,7 @@ Pack deletion affects only the selected resource records. Saved dictionary rows,
 - Keep the app and resource versions independent. `npm run build` validates the resource catalog, copies static assets, and hashes the shell into the service-worker cache version.
 - The worker populates the replacement cache during install. A waiting worker can be applied from Settings. First load and reconnect can check the content catalog independently.
 - Preserve lesson and exercise identifiers. Bump changed pack versions before release. Publish all new immutable resource paths before publishing the updated catalog. Keep old pack paths available during rollout. Serve the catalog and worker with revalidation where the host supports it.
-- Future deployment serves `dist/` unchanged on a static HTTPS origin. On GitHub Pages use a future artifact workflow to publish `dist/`; on Cloudflare Pages use build command `npm run build` and output directory `dist`. No host configuration is supplied here.
+- Deployment serves `dist/` unchanged on a static HTTPS origin. GitHub Pages uses the repository workflow in `.github/workflows/pages.yml`. On Cloudflare Pages use build command `npm run build` and output directory `dist`.
 - Preview repository-subpath behavior with `PREVIEW_PREFIX=/mandarin-studio/ npm run preview` and open http://localhost:4173/mandarin-studio/.
 
 ## Dictionary and exercises
