@@ -104,6 +104,14 @@ function wordText(value, className = '', context = source, highlight = false) {
   node.originalText = value;
   return node;
 }
+const pinyinText = reading => el('span', { class:'pinyin', lang:'zh-Latn-pinyin' }, tones(reading));
+
+function wordChip(word, readings, context = source) {
+  const pronunciation = [...new Set(readings.filter(Boolean).map(tones))].join(' / ');
+  return el('span', { class:'chip word-chip' }, wordText(word, '', context),
+    pronunciation && pinyinText(pronunciation));
+}
+
 function interactive(value, className = '') { return han.test(value) ? wordText(value, className) : value; }
 
 document.addEventListener('selectionchange', () => {
@@ -140,7 +148,7 @@ function entryCard(entry, context = {}, track = false) {
   const example = lessonExamples(entry);
   const card = box(
     row(wordText(entry[0], 'entry-head', context), entry[1] !== entry[0] && wordText(entry[1], 'muted', context), (bands.length ? bands : [level].filter(Boolean)).map(l => pill(band(l)))),
-    el('p', { class:'pinyin' }, tones(entry[2])),
+    el('p', {}, pinyinText(entry[2])),
     el('ul', { class:'definitions' }, entry[3].map(value => el('li', {}, interactive(value)))),
     example.map(lesson => el('details', {}, el('summary', {}, 'Example from ' + lesson.topic.toLowerCase()),
       wordText(lesson.text, 'example', { title:lesson.title, text:lesson.text }), muted(lesson.translation))),
@@ -286,7 +294,7 @@ function vocabularyList() {
       state.lexicon.get(word).some(entry => entry[3].some(definition => definition.toLowerCase().includes(q.toLowerCase())))))) : source;
     replace(results, muted(rows.length + ' syllabus entries'),
       rows.slice(0, limit).map(([word, traditional, pinyin, id, level]) =>
-        el('div', { class:'list-row' }, wordText(word, 'entry-head'), muted(tones(pinyin)), pill(band(level)),
+        el('div', { class:'list-row' }, wordText(word, 'entry-head'), pinyinText(pinyin), pill(band(level)),
           btn('Look up', () => lookup(word), 'text-link'))),
       rows.length > limit ? btn('Show more', () => { limit += 45; update(); }) : null);
   };
@@ -395,7 +403,11 @@ function lessonScreen(id, mode) {
       el('details', { open:state.personal.prefs.pinyin }, el('summary', {}, 'Written pinyin'), muted(lesson.pinyin)),
       el('details', {}, el('summary', {}, 'English translation'), el('p', {}, lesson.translation)),
       el('details', {}, el('summary', {}, 'Grammar in context'), el('p', {}, interactive(lesson.grammar))),
-      row(lesson.targets.map(word => wordText(word, 'chip', ctx)))),
+      row(lesson.targets.map(word => {
+        const vocabulary = state.packs.get('hsk-' + lesson.level)?.vocabulary ?? [];
+        const readings = vocabulary.filter(([form]) => form === word).map(([, , reading]) => reading);
+        return wordChip(word, readings.length ? readings : state.lexicon.get(word).map(entry => entry[2]), ctx);
+      }))),
     titleRow(reading ? 'Comprehension' : mode === 'match' ? 'Sentence matching' : 'Fill in the blank'),
     qs.map(q => questionCard(q, ctx)),
     reading && btn(state.personal.readings[id].complete ? 'Reading completed ✓' : 'Mark reading complete', e => {
@@ -414,10 +426,11 @@ function dictionary() {
     if (!query) {
       const words = Object.values(state.personal.words).filter(word => word.lookups).sort((a,b) => b.at - a.at);
       results.replaceChildren(words.length ? el('h2', {}, 'Recent lookups') : muted('Search a word or open a Chinese passage to start exploring.'),
-        ...[...new Set(words.map(w => w.label))].slice(0, 12).map(word => wordText(word, 'chip')));
+        ...[...new Set(words.map(w => w.label))].slice(0, 12).map(word =>
+          wordChip(word, state.lexicon.get(word).map(entry => entry[2]))));
     } else {
       results.replaceChildren(...(found.length ? found.map(entry => el('div', { class:'list-row' },
-        wordText(entry[0], 'entry-head'), muted(tones(entry[2])), el('span', {}, interactive(entry[3][0] ?? '')),
+        wordText(entry[0], 'entry-head'), pinyinText(entry[2]), el('span', {}, interactive(entry[3][0] ?? '')),
         btn('Definition', () => lookup(entry[0]), 'text-link'))) : [
         muted('No exact results.'), han.test(query) && btn('Break down this text', () => lookup(query), 'button')].filter(Boolean)));
     }
@@ -448,7 +461,7 @@ function savedScreen() {
       const note = el('textarea', { rows:2, placeholder:'Add a personal note', 'aria-label':'Note for ' + item.entry[0] });
       note.value = item.note;
       return box(row(wordText(item.entry[0], 'entry-head'), item.level && pill(band(item.level))),
-        muted(tones(item.entry[2])), el('p', {}, interactive(item.entry[3].join(' · '))),
+        pinyinText(item.entry[2]), el('p', {}, interactive(item.entry[3].join(' · '))),
         muted('Saved ' + date(item.at) + ' · ' + (state.personal.words[id]?.lookups ?? 0) + ' lookups'),
         item.context && el('details', {}, el('summary', {}, 'Original context'), interactive(item.source),
           el('p', {}, wordText(item.context, '', { title:item.source, text:item.context }))),

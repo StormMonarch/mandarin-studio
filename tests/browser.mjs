@@ -56,6 +56,7 @@ try {
 
   await page.goto(base + '#/lesson/tea-shop/reading');
   await page.locator('.reading-text').waitFor();
+  await page.locator('.word-chip').filter({ hasText:'茶' }).getByText('chá',{ exact:true }).waitFor();
   await page.locator('.reading-text [data-word=茶]').first().click();
   await page.getByRole('dialog').getByRole('button',{ name:'Save word',exact:true }).first().click();
   await page.getByRole('button',{ name:'Close',exact:true }).click();

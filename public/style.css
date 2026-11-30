@@ -107,6 +107,8 @@ progress { accent-color:var(--accent); }
 .reading-text { font-size:var(--reading-size); line-height:var(--reading-spacing); white-space:pre-wrap; }
 .lesson-title,.entry-head { color:var(--strong); }
 .entry-head { font-size:1.55rem; }
+.word-chip { flex-direction:column; gap:0; padding-block:5px; }
+.word-chip .pinyin { font-size:.78rem; }
 .pinyin { color:var(--accent); font-weight:600; }
 .definitions { margin:0; padding-left:19px; }
 .example { display:block; margin:8px 0; }
