@@ -1,0 +1,884 @@
+[
+  [
+    "1",
+    "tea-shop",
+    "茶还是水？",
+    "Everyday life",
+    "在小店里，小安想喝茶。今天很热。朋友不想喝茶，他想喝水。小安买了一杯茶和一杯水。",
+    "At a small shop, Xiao An wants tea. It is hot today. His friend wants water instead of tea. Xiao An buys a cup of tea and a cup of water.",
+    "Zài xiǎodiàn lǐ, Xiǎo Ān xiǎng hē chá. Jīntiān hěn rè. Péngyou bù xiǎng hē chá, tā xiǎng hē shuǐ. Xiǎo Ān mǎi le yì bēi chá hé yì bēi shuǐ.",
+    [
+      "茶",
+      "水",
+      "朋友"
+    ],
+    [
+      [
+        "朋友想喝什么？",
+        [
+          "水",
+          "茶",
+          "牛奶"
+        ],
+        0,
+        "朋友说他想喝水。"
+      ],
+      [
+        "小安买了几杯？",
+        [
+          "一杯",
+          "两杯",
+          "三杯"
+        ],
+        1,
+        "一杯茶和一杯水，一共两杯。"
+      ]
+    ],
+    [
+      "今天很热，我想___水。",
+      [
+        "喝",
+        "看",
+        "买到"
+      ],
+      [
+        "喝"
+      ],
+      "喝 is used for drinking."
+    ],
+    [
+      [
+        "今天很热。",
+        "It is hot today."
+      ],
+      [
+        "朋友想喝水。",
+        "The friend wants to drink water."
+      ],
+      [
+        "小安在小店里。",
+        "Xiao An is inside the small shop."
+      ]
+    ],
+    "想 + verb expresses what someone wants to do. Compare 想喝茶 and 想喝水."
+  ],
+  [
+    "2",
+    "station",
+    "车站见",
+    "Travel",
+    "星期六，小林要和姐姐一起去看电影。他坐公共汽车去车站，姐姐走路去。电影三点开始，他们约好两点半在车站见。小林早到了十分钟，就在门口等姐姐。",
+    "On Saturday, Xiaolin and his sister are going to see a movie. He takes the bus to the station and she walks. The film starts at three, and they agree to meet at the station at two thirty. Xiaolin arrives ten minutes early and waits by the entrance.",
+    "Xīngqīliù, Xiǎolín yào hé jiějie yìqǐ qù kàn diànyǐng. Tā zuò gōnggòng qìchē qù chēzhàn, jiějie zǒulù qù. Diànyǐng sān diǎn kāishǐ, tāmen yuē hǎo liǎng diǎn bàn zài chēzhàn jiàn. Xiǎolín zǎo dào le shí fēnzhōng, jiù zài ménkǒu děng jiějie.",
+    [
+      "车站",
+      "开始",
+      "一起"
+    ],
+    [
+      [
+        "姐姐怎么去车站？",
+        [
+          "坐车",
+          "走路",
+          "坐飞机"
+        ],
+        1,
+        "文中说姐姐走路去。"
+      ],
+      [
+        "小林为什么在门口等？",
+        [
+          "他来早了",
+          "电影结束了",
+          "他找不到车站"
+        ],
+        0,
+        "他比约好的时间早到十分钟。"
+      ]
+    ],
+    [
+      "电影三点___。",
+      [
+        "开始",
+        "起床",
+        "住"
+      ],
+      [
+        "开始"
+      ],
+      "开始 gives the start time of the film."
+    ],
+    [
+      [
+        "他坐公共汽车。",
+        "He takes the bus."
+      ],
+      [
+        "他们约好两点半见。",
+        "They arranged to meet at two thirty."
+      ],
+      [
+        "她在门口等。",
+        "She waits by the entrance."
+      ]
+    ],
+    "The pattern 早到十分钟 puts the amount of time after the verb."
+  ],
+  [
+    "3",
+    "market",
+    "雨后的市场",
+    "Shopping",
+    "昨晚下了一场大雨。早上，市场门口还有水，卖菜的张阿姨把篮子搬到了屋里。一位顾客想买青菜，可是身上没带现金。张阿姨请他先把菜带走，下次来时再付钱。几天后，他果然回来了，还带来了一盒自己做的点心。",
+    "It rained hard last night. In the morning, water still covered the entrance to the market, so Auntie Zhang brought her vegetable baskets inside. A customer wanted greens but had no cash. She let him take the greens and pay next time. A few days later he came back, as promised, with a box of homemade pastries.",
+    "Zuówǎn xià le yì chǎng dàyǔ. Zǎoshang, shìchǎng ménkǒu hái yǒu shuǐ, mài cài de Zhāng āyí bǎ lánzi bān dào le wū lǐ. Yí wèi gùkè xiǎng mǎi qīngcài, kěshì shēnshang méi dài xiànjīn. Zhāng āyí qǐng tā xiān bǎ cài dài zǒu, xià cì lái shí zài fù qián. Jǐ tiān hòu, tā guǒrán huílái le, hái dài lái le yì hé zìjǐ zuò de diǎnxin.",
+    [
+      "市场",
+      "现金",
+      "顾客"
+    ],
+    [
+      [
+        "张阿姨为什么把篮子搬进屋？",
+        [
+          "门口还有水",
+          "屋里太热",
+          "要关门了"
+        ],
+        0,
+        "门口还有雨水。"
+      ],
+      [
+        "顾客带点心回来表现了什么？",
+        [
+          "他想卖点心",
+          "他感谢张阿姨的信任",
+          "他不喜欢青菜"
+        ],
+        1,
+        "他按约回来，并带了礼物表示感谢。"
+      ]
+    ],
+    [
+      "他没带___，下次再付钱。",
+      [
+        "现金",
+        "天气",
+        "篮子"
+      ],
+      [
+        "现金"
+      ],
+      "现金 means cash, which explains why he pays later."
+    ],
+    [
+      [
+        "门口还有水。",
+        "There is still water by the entrance."
+      ],
+      [
+        "他下次再付钱。",
+        "He will pay the next time."
+      ],
+      [
+        "他带来了点心。",
+        "He brought pastries."
+      ]
+    ],
+    "先…再… presents steps in order. Here the customer takes the vegetables first and pays later."
+  ],
+  [
+    "4",
+    "meeting",
+    "开短一点的会",
+    "Work",
+    "部门每周都要开会，但同事常常在会上第一次看到资料。大家一边读，一边听，很难提出具体的问题。新负责人建议会前一天发资料，只把需要共同决定的事情放到会上讨论。第一次试行时，有人担心准备会增加负担。结果会议只开了二十分钟，会后每个人都清楚自己该做什么。",
+    "The department meets every week, but colleagues often first see the material at the meeting and struggle to ask specific questions while reading and listening. The new lead suggests sending material the day before and discussing only decisions that need the group. Some worry about extra preparation. In the first trial the meeting lasts only twenty minutes, and everybody leaves knowing what to do.",
+    "Bùmén měi zhōu dōu yào kāihuì, dàn tóngshì chángcháng zài huì shang dì yī cì kàndào zīliào. Dàjiā yìbiān dú, yìbiān tīng, hěn nán tíchū jùtǐ de wèntí. Xīn fùzérén jiànyì huì qián yì tiān fā zīliào, zhǐ bǎ xūyào gòngtóng juédìng de shìqing fàng dào huì shang tǎolùn. Dì yī cì shìxíng shí, yǒu rén dānxīn zhǔnbèi huì zēngjiā fùdān. Jiéguǒ huìyì zhǐ kāi le èrshí fēnzhōng, huì hòu měi ge rén dōu qīngchu zìjǐ gāi zuò shénme.",
+    [
+      "资料",
+      "具体",
+      "讨论"
+    ],
+    [
+      [
+        "新负责人建议什么时候发资料？",
+        [
+          "会议结束后",
+          "会前一天",
+          "会议开始时"
+        ],
+        1,
+        "这样大家可以提前阅读。"
+      ],
+      [
+        "哪项最能说明试行有效？",
+        [
+          "开会的人变少了",
+          "完全没有资料",
+          "会后大家清楚各自的任务"
+        ],
+        2,
+        "会议更短，而且任务更明确。"
+      ]
+    ],
+    [
+      "会上只___需要共同决定的事。",
+      [
+        "庆祝",
+        "讨论",
+        "放假"
+      ],
+      [
+        "讨论"
+      ],
+      "讨论 means to discuss and fits collective decisions."
+    ],
+    [
+      [
+        "会前发资料。",
+        "Send the materials before the meeting."
+      ],
+      [
+        "有人担心负担增加。",
+        "Some worry about a heavier workload."
+      ],
+      [
+        "会后任务很清楚。",
+        "The tasks are clear after the meeting."
+      ]
+    ],
+    "一边…一边… links simultaneous actions, such as reading and listening."
+  ],
+  [
+    "5",
+    "alley",
+    "巷子里的灯",
+    "Community",
+    "为了让居民夜间出行更方便，街道打算给老巷子安装照明。有人主张把整条巷子照得和白天一样亮，住在一楼的居民却担心灯光照进卧室。设计人员晚上来实地观察，发现真正难走的是两个转角。他们采用了向下照的灯，并在转角增加照明。试用一周后，居民提出把一盏灯再移低一些，方案便根据反馈作了调整。",
+    "The district plans lighting for an old alley to make walking at night easier. Some want daylight brightness, but ground-floor residents worry about light coming into bedrooms. An evening inspection reveals that only two corners are especially hard to navigate. Designers use downward-facing lights and add light at those corners. After a week of use, residents ask for one light to be lowered, and the plan is adjusted.",
+    "Wèile ràng jūmín yèjiān chūxíng gèng fāngbiàn, jiēdào dǎsuàn gěi lǎo xiàngzi ānzhuāng zhàomíng. Yǒu rén zhǔzhāng bǎ zhěng tiáo xiàngzi zhào de hé báitiān yíyàng liàng, zhù zài yì lóu de jūmín què dānxīn dēngguāng zhào jìn wòshì. Shèjì rényuán wǎnshang lái shídì guānchá, fāxiàn zhēnzhèng nán zǒu de shì liǎng ge zhuǎnjiǎo. Tāmen cǎiyòng le xiàng xià zhào de dēng, bìng zài zhuǎnjiǎo zēngjiā zhàomíng. Shìyòng yì zhōu hòu, jūmín tíchū bǎ yì zhǎn dēng zài yí dī yìxiē, fāng'àn biàn gēnjù fǎnkuì zuò le tiáozhěng.",
+    [
+      "居民",
+      "观察",
+      "调整"
+    ],
+    [
+      [
+        "居民担心什么？",
+        [
+          "巷子变长",
+          "灯光影响休息",
+          "灯装在转角"
+        ],
+        1,
+        "他们怕灯光照进卧室。"
+      ],
+      [
+        "实地观察有什么作用？",
+        [
+          "找出了需要重点照明的位置",
+          "证明所有地方同样危险",
+          "取消了方案"
+        ],
+        0,
+        "设计人员发现难走的是两个转角。"
+      ]
+    ],
+    [
+      "方案根据居民的意见作了___。",
+      [
+        "调整",
+        "地位",
+        "想象"
+      ],
+      [
+        "调整"
+      ],
+      "作出调整 means making an adjustment."
+    ],
+    [
+      [
+        "灯光向下照。",
+        "The light points downward."
+      ],
+      [
+        "方案经过试用。",
+        "The plan was tested in use."
+      ],
+      [
+        "居民提供了反馈。",
+        "Residents provided feedback."
+      ]
+    ],
+    "却 marks a contrast between what one group proposes and what another group worries about."
+  ],
+  [
+    "6",
+    "archives",
+    "留下改过的版本",
+    "Technology",
+    "一个地方档案馆正在把旧照片数字化。过去，工作人员发现照片说明有误，就直接用新文字覆盖旧文字。后来，有研究者想追查一张照片地名的由来，却找不到早期的记录。档案馆于是改用版本管理，新说明对外显示，历次修改和所依据的材料则留在后台。这样一来，纠正错误与保留研究线索就不再冲突。",
+    "A local archive is digitizing old photos. Staff used to overwrite incorrect captions. A researcher then tried to trace the origin of a location label and could not find earlier records. The archive moved to versioning: the latest captions are public, and previous changes and their supporting material are retained internally. Correcting errors and preserving research clues no longer conflict.",
+    "Yí ge dìfāng dàng'ànguǎn zhèngzài bǎ jiù zhàopiàn shùzìhuà. Guòqù, gōngzuò rényuán fāxiàn zhàopiàn shuōmíng yǒu wù, jiù zhíjiē yòng xīn wénzì fùgài jiù wénzì. Hòulái, yǒu yánjiūzhě xiǎng zhuīchá yì zhāng zhàopiàn dìmíng de yóulái, què zhǎo bú dào zǎoqī de jìlù. Dàng'ànguǎn yúshì gǎiyòng bǎnběn guǎnlǐ, xīn shuōmíng duìwài xiǎnshì, lìcì xiūgǎi hé suǒ yījù de cáiliào zé liú zài hòutái. Zhèyàng yì lái, jiūzhèng cuòwù yǔ bǎoliú yánjiū xiànsuǒ jiù bú zài chōngtū.",
+    [
+      "覆盖",
+      "依据",
+      "线索"
+    ],
+    [
+      [
+        "原来的处理方式有什么问题？",
+        [
+          "照片无法上传",
+          "修改会抹去旧线索",
+          "说明太短"
+        ],
+        1,
+        "旧文字被覆盖，研究者找不到早期记录。"
+      ],
+      [
+        "新方法保留了哪些信息？",
+        [
+          "只保留旧照片",
+          "只保留公开说明",
+          "历次修改及其依据"
+        ],
+        2,
+        "修改记录和所依据的材料都留在后台。"
+      ]
+    ],
+    [
+      "研究者需要早期记录来追查___。",
+      [
+        "线索",
+        "旋律",
+        "菜单"
+      ],
+      [
+        "线索"
+      ],
+      "线索 is a clue or thread for investigation."
+    ],
+    [
+      [
+        "直接覆盖会丢失信息。",
+        "Overwriting loses information."
+      ],
+      [
+        "新说明对外显示。",
+        "The new caption is shown publicly."
+      ],
+      [
+        "修改依据留在后台。",
+        "Supporting material is kept internally."
+      ]
+    ],
+    "则 marks a contrast between what is public and what is retained internally."
+  ],
+  [
+    "7-9",
+    "metrics",
+    "数字能说明多少？",
+    "Society",
+    "市图书馆改造后，借阅总量不升反降。有人据此断言，改造未能满足读者需求。然而，新馆把一部分书架改成了自习区，并延长了晚间开放时间。如果只统计借出的书，晚间来读书、写作业或参加讨论的人便会在评估中消失。反过来，若只公布到馆人数，又可能掩盖找书更困难的问题。与其寻找一个能够概括成败的数字，不如同时考察空间使用、馆藏可及性和不同群体的反馈，并说明这些证据之间的张力。",
+    "After a municipal library renovation, loans declined. Some concluded that the changes failed to meet readers’ needs. Yet the new library converted some shelving to study space and extended evening hours. Counting only loans ignores evening visitors who read, study or join discussions. Counting visits alone might conceal greater difficulty finding books. Instead of seeking a single verdict, the evaluation can consider use of space, access to holdings and feedback from different groups, and explain where those findings are in tension.",
+    "Shì túshūguǎn gǎizào hòu, jièyuè zǒngliàng bù shēng fǎn jiàng. Yǒu rén jùcǐ duànyán, gǎizào wèi néng mǎnzú dúzhě xūqiú. Rán'ér, xīn guǎn bǎ yí bùfen shūjià gǎi chéng le zìxíqū, bìng yáncháng le wǎnjiān kāifàng shíjiān. Rúguǒ zhǐ tǒngjì jiè chū de shū, wǎnjiān lái dúshū, xiě zuòyè huò cānjiā tǎolùn de rén biàn huì zài pínggū zhōng xiāoshī. Fǎnguòlái, ruò zhǐ gōngbù dào guǎn rénshù, yòu kěnéng yǎngài zhǎo shū gèng kùnnan de wèntí. Yǔqí xúnzhǎo yí ge nénggòu gàikuò chéngbài de shùzì, bùrú tóngshí kǎochá kōngjiān shǐyòng, guǎncáng kějíxìng hé bùtóng qúntǐ de fǎnkuì, bìng shuōmíng zhèxiē zhèngjù zhījiān de zhānglì.",
+    [
+      "断言",
+      "掩盖",
+      "张力"
+    ],
+    [
+      [
+        "作者为什么提到晚间到馆的人？",
+        [
+          "说明借阅量漏掉了一些使用方式",
+          "说明晚间书架太少",
+          "证明借阅量增长"
+        ],
+        0,
+        "他们使用图书馆，却不一定借书。"
+      ],
+      [
+        "作者主张怎样评价改造？",
+        [
+          "只看借阅数据",
+          "只听馆员意见",
+          "结合多个指标并解释差异"
+        ],
+        2,
+        "文末建议结合多种证据，并说明其间的张力。"
+      ]
+    ],
+    [
+      "到馆人数的增长也可能___找书困难的问题。",
+      [
+        "掩盖",
+        "施行",
+        "延伸"
+      ],
+      [
+        "掩盖"
+      ],
+      "掩盖 means to conceal a problem behind a more favorable figure."
+    ],
+    [
+      [
+        "借阅量不能涵盖所有用途。",
+        "Loan counts cannot capture all uses."
+      ],
+      [
+        "单项指标可能掩盖问题。",
+        "A single metric may conceal a problem."
+      ],
+      [
+        "不同证据之间可能存在张力。",
+        "Different pieces of evidence may be in tension."
+      ]
+    ],
+    "与其…不如… compares two courses of action and favors the second."
+  ],
+  [
+    "1",
+    "birthday-call",
+    "我的生日",
+    "Family",
+    "今天是我的生日。妈妈在家，我在学校。下午四点，我给妈妈打电话。她说：回家吃饭吧！我很高兴。",
+    "Today is my birthday. Mum is at home and I am at school. I call her at four in the afternoon. She says, “Come home for dinner!” I am very happy.",
+    "Jīntiān shì wǒ de shēngrì. Māma zài jiā, wǒ zài xuéxiào. Xiàwǔ sì diǎn, wǒ gěi māma dǎ diànhuà. Tā shuō: Huí jiā chīfàn ba! Wǒ hěn gāoxìng.",
+    [
+      "生日",
+      "打电话",
+      "高兴"
+    ],
+    [
+      [
+        "我在哪里？",
+        [
+          "学校",
+          "家",
+          "医院"
+        ],
+        0,
+        "我在学校，妈妈在家。"
+      ],
+      [
+        "谁打电话？",
+        [
+          "妈妈",
+          "我",
+          "老师"
+        ],
+        1,
+        "下午四点，我给妈妈打电话。"
+      ]
+    ],
+    [
+      "今天是我的___。",
+      [
+        "生日",
+        "电话",
+        "学校"
+      ],
+      [
+        "生日"
+      ],
+      "生日 refers to a birthday."
+    ],
+    [
+      [
+        "妈妈在家。",
+        "Mum is at home."
+      ],
+      [
+        "我给妈妈打电话。",
+        "I call Mum."
+      ],
+      [
+        "我很高兴。",
+        "I am very happy."
+      ]
+    ],
+    "The particle 吧 softens a suggestion or invitation."
+  ],
+  [
+    "2",
+    "lost-bag",
+    "蓝色的包",
+    "Travel",
+    "小赵下车以后，才发现包还在车上。包里有一本书和一件衣服。他回到车站，请工作人员帮忙。一个小时以后，有人送来一个蓝色的包。小赵看了看，说：对，这就是我的包。",
+    "Only after getting off did Xiao Zhao realize the bag was still on the bus. It held a book and a piece of clothing. He went back to the station and asked a member of staff for help. An hour later someone brought a blue bag. Xiao Zhao took a look and said, “Yes, that’s mine.”",
+    "Xiǎo Zhào xià chē yǐhòu, cái fāxiàn bāo hái zài chē shang. Bāo lǐ yǒu yì běn shū hé yí jiàn yīfu. Tā huí dào chēzhàn, qǐng gōngzuò rényuán bāngmáng. Yí ge xiǎoshí yǐhòu, yǒu rén sòng lái yí ge lánsè de bāo. Xiǎo Zhào kàn le kàn, shuō: Duì, zhè jiù shì wǒ de bāo.",
+    [
+      "发现",
+      "帮忙",
+      "小时"
+    ],
+    [
+      [
+        "包在哪里忘了拿？",
+        [
+          "车上",
+          "家里",
+          "书店里"
+        ],
+        0,
+        "下车以后，他发现包还在车上。"
+      ],
+      [
+        "过了多久有人送来包？",
+        [
+          "半个小时",
+          "一个小时",
+          "两个小时"
+        ],
+        1,
+        "文中说一个小时以后。"
+      ]
+    ],
+    [
+      "小赵请工作人员___。",
+      [
+        "帮忙",
+        "下雪",
+        "好看"
+      ],
+      [
+        "帮忙"
+      ],
+      "请某人帮忙 means asking somebody for help."
+    ],
+    [
+      [
+        "包还在车上。",
+        "The bag is still on the bus."
+      ],
+      [
+        "包里有一本书。",
+        "There is a book in the bag."
+      ],
+      [
+        "他回到车站。",
+        "He goes back to the station."
+      ]
+    ],
+    "才 in 下车以后才发现 emphasizes that the realization came only after getting off."
+  ],
+  [
+    "3",
+    "shared-dinner",
+    "邻居的一张纸条",
+    "Community",
+    "楼下新开了一家小饭馆。周五晚上，店主在门口贴了一张纸条，邀请附近的邻居一起吃饭。大家可以带一道自己喜欢的菜。刘奶奶本来不想去，因为她不认识新邻居。孙女陪她带着一盘饺子去了。吃完饭，刘奶奶和坐在旁边的人约好下周一起散步。",
+    "A small restaurant opened downstairs. On Friday evening the owner posted a note inviting neighbors to eat together and bring a dish they liked. Grandma Liu was reluctant because she did not know the new neighbors. Her granddaughter went with her and they brought dumplings. After dinner Grandma Liu arranged to go walking next week with the person beside her.",
+    "Lóuxià xīn kāi le yì jiā xiǎo fànguǎn. Zhōuwǔ wǎnshang, diànzhǔ zài ménkǒu tiē le yì zhāng zhǐtiáo, yāoqǐng fùjìn de línjū yìqǐ chīfàn. Dàjiā kěyǐ dài yí dào zìjǐ xǐhuan de cài. Liú nǎinai běnlái bù xiǎng qù, yīnwèi tā bú rènshi xīn línjū. Sūnnǚ péi tā dàizhe yì pán jiǎozi qù le. Chī wán fàn, Liú nǎinai hé zuò zài pángbiān de rén yuē hǎo xià zhōu yìqǐ sànbù.",
+    [
+      "邀请",
+      "邻居",
+      "散步"
+    ],
+    [
+      [
+        "纸条上写的是什么？",
+        [
+          "邀请邻居聚餐",
+          "饭馆要搬家",
+          "招聘工作人员"
+        ],
+        0,
+        "店主邀请附近的邻居一起吃饭。"
+      ],
+      [
+        "刘奶奶原来为什么不想去？",
+        [
+          "她不认识新邻居",
+          "她不吃饺子",
+          "孙女不在家"
+        ],
+        0,
+        "她不认识新邻居，所以一开始不愿意去。"
+      ]
+    ],
+    [
+      "刘奶奶约了新邻居下周一起___。",
+      [
+        "散步",
+        "结账",
+        "关门"
+      ],
+      [
+        "散步"
+      ],
+      "散步 means taking a walk together."
+    ],
+    [
+      [
+        "门口贴着纸条。",
+        "A note is posted by the door."
+      ],
+      [
+        "孙女陪她去了。",
+        "Her granddaughter went with her."
+      ],
+      [
+        "他们约好下周见。",
+        "They arranged to meet next week."
+      ]
+    ],
+    "本来 introduces the original situation or intention before a change."
+  ],
+  [
+    "4",
+    "repair",
+    "先修一修",
+    "Technology",
+    "陈师傅在社区活动室教人修小家电。他先请大家描述问题，再一起找原因。有一次，一位居民带来一盏不亮的台灯，以为灯泡坏了。陈师傅检查后发现，只是插头没有插紧。他提醒大家，遇到问题可以先从简单的地方查起，但打开电器之前一定要断电。",
+    "Mr. Chen teaches small-appliance repair at the community center. People first describe the problem and then look for the cause together. One resident assumed the bulb in a lamp was broken, but Chen found the plug was loose. He advised checking simple things first and always disconnecting power before opening an appliance.",
+    "Chén shīfu zài shèqū huódòngshì jiāo rén xiū xiǎo jiādiàn. Tā xiān qǐng dàjiā miáoshù wèntí, zài yìqǐ zhǎo yuányīn. Yǒu yí cì, yí wèi jūmín dàilái yì zhǎn bú liàng de táidēng, yǐwéi dēngpào huài le. Chén shīfu jiǎnchá hòu fāxiàn, zhǐ shì chātóu méiyǒu chā jǐn. Tā tíxǐng dàjiā, yùdào wèntí kěyǐ xiān cóng jiǎndān de dìfang chá qǐ, dàn dǎkāi diànqì zhīqián yídìng yào duàndiàn.",
+    [
+      "描述",
+      "原因",
+      "检查"
+    ],
+    [
+      [
+        "台灯为什么不亮？",
+        [
+          "插头没有插紧",
+          "灯泡坏了",
+          "活动室停电了"
+        ],
+        0,
+        "检查发现，问题在插头。"
+      ],
+      [
+        "陈师傅先让大家做什么？",
+        [
+          "换零件",
+          "描述问题",
+          "买新的电器"
+        ],
+        1,
+        "先描述问题，再找原因。"
+      ]
+    ],
+    [
+      "检查之前，先说说问题，再找___。",
+      [
+        "原因",
+        "地址",
+        "爱好"
+      ],
+      [
+        "原因"
+      ],
+      "原因 is the cause of the reported problem."
+    ],
+    [
+      [
+        "居民带来一盏台灯。",
+        "A resident brings in a desk lamp."
+      ],
+      [
+        "灯泡没有坏。",
+        "The light bulb is fine."
+      ],
+      [
+        "先从简单的地方查起。",
+        "Start with simple checks."
+      ]
+    ],
+    "以为 can introduce an assumption that the following sentence corrects."
+  ],
+  [
+    "5",
+    "quiet-room",
+    "一间安静的会议室",
+    "Work",
+    "公司把一间会议室改成了安静工作区，员工可以预约一个小时，在里面专心写作或整理材料。试行后，行政部门发现，有的人整天占着位置，却经常离开。于是他们保留了预约制度，同时规定离开超过十五分钟就释放座位。新的规定公布后，预约失败的次数减少了，员工也更愿意提前安排需要集中精力的任务。",
+    "The company turned a meeting room into a quiet workspace with one-hour reservations. During the trial some people held seats all day but were often absent. Administration kept bookings and added a rule releasing seats after fifteen minutes away. Failed bookings declined, and staff became more willing to plan work that required concentration.",
+    "Gōngsī bǎ yì jiān huìyìshì gǎi chéng le ānjìng gōngzuòqū, yuángōng kěyǐ yùyuē yí ge xiǎoshí, zài lǐmiàn zhuānxīn xiězuò huò zhěnglǐ cáiliào. Shìxíng hòu, xíngzhèng bùmén fāxiàn, yǒu de rén zhěngtiān zhànzhe wèizhi, què jīngcháng líkāi. Yúshì tāmen bǎoliú le yùyuē zhìdù, tóngshí guīdìng líkāi chāoguò shíwǔ fēnzhōng jiù shìfàng zuòwèi. Xīn de guīdìng gōngbù hòu, yùyuē shībài de cìshù jiǎnshǎo le, yuángōng yě gèng yuànyì tíqián ānpái xūyào jízhōng jīnglì de rènwu.",
+    [
+      "预约",
+      "规定",
+      "集中"
+    ],
+    [
+      [
+        "试行时出现了什么问题？",
+        [
+          "有人占座却经常离开",
+          "没有员工使用",
+          "会议室太小"
+        ],
+        0,
+        "座位有时被预订却没有实际使用。"
+      ],
+      [
+        "修改规定后的一个结果是什么？",
+        [
+          "预约失败减少",
+          "取消了预约",
+          "员工不能提前安排"
+        ],
+        0,
+        "文中明确说预约失败的次数减少了。"
+      ]
+    ],
+    [
+      "想使用安静工作区，可以提前___。",
+      [
+        "预约",
+        "宣布",
+        "参加"
+      ],
+      [
+        "预约"
+      ],
+      "预约 is making a booking in advance."
+    ],
+    [
+      [
+        "先保留预约制度。",
+        "Keep the booking system in place."
+      ],
+      [
+        "超过十五分钟就释放座位。",
+        "Release the seat after fifteen minutes away."
+      ],
+      [
+        "预约失败的次数减少了。",
+        "The number of failed bookings decreased."
+      ]
+    ],
+    "超过 signals that the stated threshold has been passed."
+  ],
+  [
+    "6",
+    "flood-records",
+    "谁记得那场大雨？",
+    "Culture",
+    "城市为防洪工程征集居民的口述记录。工程人员最初只关心街道何时积水，居民却常常提到店铺何时停业、老人怎样回家。整理材料的志愿者发现，这些细节揭示了水位图无法呈现的困难。最终，项目把测量数据与口述材料并列使用：前者帮助估算风险，后者帮助判断哪些人需要优先获得援助。",
+    "The city collected oral records for a flood-control project. Engineers first focused on when streets flooded, while residents recalled shop closures and how older people got home. Volunteers found these details exposed difficulties a water-level map could not show. The project used measurements to estimate risk and oral histories to identify who needed help most urgently.",
+    "Chéngshì wèi fánghóng gōngchéng zhēngjí jūmín de kǒushù jìlù. Gōngchéng rényuán zuìchū zhǐ guānxīn jiēdào héshí jīshuǐ, jūmín què chángcháng tídào diànpù héshí tíngyè, lǎorén zěnyàng huí jiā. Zhěnglǐ cáiliào de zhìyuànzhě fāxiàn, zhèxiē xìjié jiēshì le shuǐwèitú wúfǎ chéngxiàn de kùnnan. Zuìzhōng, xiàngmù bǎ cèliáng shùjù yǔ kǒushù cáiliào bìngliè shǐyòng: qiánzhě bāngzhù gūsuàn fēngxiǎn, hòuzhě bāngzhù pànduàn nǎxiē rén xūyào yōuxiān huòdé yuánzhù.",
+    [
+      "揭示",
+      "估算",
+      "援助"
+    ],
+    [
+      [
+        "口述记录补充了什么？",
+        [
+          "水位图没能反映的生活困难",
+          "新的测量仪器",
+          "工程资金来源"
+        ],
+        0,
+        "居民描述了停业和回家等实际困难。"
+      ],
+      [
+        "文中的后者指什么？",
+        [
+          "测量数据",
+          "口述材料",
+          "防洪工程"
+        ],
+        1,
+        "前者指测量数据，后者指口述材料。"
+      ]
+    ],
+    [
+      "居民的回忆___了数据无法反映的问题。",
+      [
+        "揭示",
+        "重复",
+        "推迟"
+      ],
+      [
+        "揭示"
+      ],
+      "揭示 means revealing a difficulty that other evidence leaves hidden."
+    ],
+    [
+      [
+        "工程人员关心积水时间。",
+        "Engineers care when flooding starts."
+      ],
+      [
+        "志愿者整理口述记录。",
+        "Volunteers organize oral accounts."
+      ],
+      [
+        "两种证据各有用途。",
+        "Each kind of evidence serves a purpose."
+      ]
+    ],
+    "前者 and 后者 refer to the first and second items in a pair already mentioned."
+  ],
+  [
+    "7-9",
+    "street-trees",
+    "给街道降温",
+    "Society",
+    "一项街道改造计划承诺用行道树缓解夏季高温。试点结果显示，树荫确实降低了行人的体感温度，但降温效果集中在已有成熟树冠的路段。若以一年为评估周期，新种植的街区几乎得不到正面评价；若只公布十年后的预计成效，又很难监督中途的养护。较稳妥的做法，是用分阶段指标分别检查成活、树冠扩展和实际使用，并承认不同街段的条件差异。",
+    "A street renovation promised to cool summer streets with trees. The pilot recorded cooler conditions for pedestrians mainly where there were already mature canopies. A one-year assessment gives newly planted blocks almost no credit, while disclosing only ten-year projections makes maintenance hard to monitor. A better approach assesses survival, canopy growth, and actual usage in stages and recognizes how conditions differ by block.",
+    "Yí xiàng jiēdào gǎizào jìhuà chéngnuò yòng hángdàoshù huǎnjiě xiàjì gāowēn. Shìdiǎn jiéguǒ xiǎnshì, shùyīn quèshí jiàngdī le xíngrén de tǐgǎn wēndù, dàn jiàngwēn xiàoguǒ jízhōng zài yǐ yǒu chéngshú shùguān de lùduàn. Ruò yǐ yì nián wéi pínggū zhōuqī, xīn zhòngzhí de jiēqū jīhū dé bú dào zhèngmiàn píngjià; ruò zhǐ gōngbù shí nián hòu de yùjì chéngxiào, yòu hěn nán jiāndū zhōngtú de yǎnghù. Jiào wěntuǒ de zuòfǎ, shì yòng fēn jiēduàn zhǐbiāo fēnbié jiǎnchá chénghuó, shùguān kuòzhǎn hé shíjì shǐyòng, bìng chéngrèn bùtóng jiēduàn de tiáojiàn chāyì.",
+    [
+      "缓解",
+      "周期",
+      "差异"
+    ],
+    [
+      [
+        "一年周期可能带来什么偏差？",
+        [
+          "低估新种植街区的潜在成效",
+          "高估所有成熟树木的生长速度",
+          "无法计算已有树冠数量"
+        ],
+        0,
+        "新树尚未形成树冠，短期内难以反映未来的降温潜力。"
+      ],
+      [
+        "作者为什么建议分阶段评估？",
+        [
+          "兼顾长期效果和过程监督",
+          "取消所有预测",
+          "用单一数字比较各地"
+        ],
+        0,
+        "不同阶段可分别检查成活、树冠扩展和实际使用。"
+      ]
+    ],
+    [
+      "只公布长期预测，很难___中途养护。",
+      [
+        "监督",
+        "承诺",
+        "压缩"
+      ],
+      [
+        "监督"
+      ],
+      "监督 means overseeing how maintenance is actually carried out."
+    ],
+    [
+      [
+        "新树需要时间长成。",
+        "New trees need time to grow."
+      ],
+      [
+        "树荫改善了体感温度。",
+        "Shade improved how warm it felt."
+      ],
+      [
+        "养护过程也需要监督。",
+        "Maintenance also needs oversight."
+      ]
+    ],
+    "Parallel 若…；若… clauses frame two evaluation choices and their distinct drawbacks."
+  ]
+]
