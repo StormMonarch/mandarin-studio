@@ -1,4 +1,4 @@
-import { PRACTICE_MODES, practiceQueue } from './practice.js';
+import { PRACTICE_MODES, practiceQuestion } from './practice.js';
 import { read, write, clear, remove } from './db.js';
 import { installed, unpack, savedCatalog, refreshCatalog, install, uninstall } from './packs.js';
 import { questions } from './validate.js';
@@ -19,12 +19,12 @@ const descriptions = {
   reading:'Read at your own pace and check what you understood.',
   blank:'Find the word that makes sense in context.',
   match:'Connect sentences with their meanings.',
-  vocabulary:'Browse the words introduced at each HSK level.',
+  vocabulary:'Recognize words in context.',
 };
 const state = {
   personal: emptyPersonal(), packs: new Map(), metadata: new Map(), lexicon: new Lexicon(), levels: new Map(),
-  catalog: null, registration: null, filter: { topic:'', completion:'' }, savedFilter: { query:'', level:'', mastery:'', sort:'recent', period:0 },
-  mistakeFilter: { level:'', kind:'', topic:'' }, downloads: null, selectedPacks: new Set(),
+  catalog: null, registration: null, savedFilter: { query:'', level:'', mastery:'', sort:'recent', period:0 },
+  mistakeFilter: { level:'', kind:'' }, downloads: null, selectedPacks: new Set(),
 };
 let saves = Promise.resolve();
 let noticeTimer;
@@ -151,7 +151,7 @@ function entryCard(entry, context = {}, track = false) {
     row(wordText(entry[0], 'entry-head', context), entry[1] !== entry[0] && wordText(entry[1], 'muted', context), (bands.length ? bands : [level].filter(Boolean)).map(l => pill(band(l)))),
     el('p', {}, pinyinText(entry[2])),
     el('ul', { class:'definitions' }, entry[3].map(value => el('li', {}, interactive(value)))),
-    example.map(lesson => el('details', {}, el('summary', {}, 'Example from ' + lesson.topic.toLowerCase()),
+    example.map(lesson => el('details', {}, el('summary', {}, 'Example from a reading'),
       wordText(lesson.text, 'example', { title:lesson.title, text:lesson.text }), muted(lesson.translation))),
     row(btn(selected ? 'Saved ✓' : 'Save word', () => {
       if (state.personal.saved[id]) return;
@@ -239,8 +239,8 @@ function home() {
       el('p', {}, 'Read, explore, and make Mandarin yours.'),
       link([last ? 'Continue reading' : 'Start learning', icon('arrow')], last ? toDetail(last[0]) : 'learn', 'button hero-button'))),
     el('section', { class:'home-section' }, titleRow('Your study levels'), levelFilter()),
-    el('section', { class:'home-section' }, titleRow('Choose a practice', link('Explore library →', 'learn')),
-      el('div', { class:'tiles' }, modes.slice(0, 3).map(([mode,label,graphic]) => tile(label === 'Reading' ? 'Reading comprehension' : label,
+    el('section', { class:'home-section' }, titleRow('Choose a practice', link('Reading library →', 'library')),
+      el('div', { class:'tiles practice-tiles' }, modes.map(([mode,label,graphic]) => tile(label === 'Reading' ? 'Reading comprehension' : label,
         descriptions[mode], 'learn/' + mode, graphic)))),
     el('section', { class:'home-section' }, titleRow('Your workspace'),
       el('div', { class:'tiles' }, [
@@ -255,72 +255,50 @@ function home() {
   ];
 }
 
-function practicePacks() {
-  return [...state.packs.values()].filter(pack => pack.practice?.length && isSelected(pack.level));
-}
-
-function practiceScreen(mode) {
-  if (!PRACTICE_MODES.includes(mode)) return learn();
+function learn(mode, requestedLevel, number) {
+  if (!PRACTICE_MODES.includes(mode)) mode = 'reading';
+  const level = LEVELS.includes(requestedLevel) ? requestedLevel
+    : LEVELS.find(candidate => isSelected(candidate) && state.packs.get('hsk-' + candidate)?.practice?.length)
+      ?? LEVELS.find(isSelected);
+  const groups = state.packs.get('hsk-' + level)?.practice ?? [];
+  const requested = Number(number);
+  let index = Number.isInteger(requested) && requested >= 1 && requested <= groups.length ? requested - 1 : 0;
+  const path = 'learn/' + mode + '/' + level;
   const label = { reading:'Reading practice', blank:'Fill-in-the-blank practice', match:'Sentence matching practice',
     vocabulary:'Vocabulary practice' }[mode];
-  const queue = practiceQueue(practicePacks(), mode, stats());
-  const previous = new Set(stats().map(attempt => attempt.question.id));
-  let index = 0;
-  let passed = 0;
-  const activity = el('div', { class:'practice-session' });
-  function draw(focus = false) {
-    const question = queue[index];
+  const levels = LEVELS.map(candidate => [candidate, band(candidate)]);
+  const picker = field('HSK band', select(levels, level, event => go('learn/' + mode + '/' + event.target.value)));
+  picker.classList.add('practice-band');
+  const activity = el('div', { class:'practice-session', tabindex:-1 });
+  function draw() {
     replace(activity,
-      row(pill(band(question.level)), muted('Exercise ' + (index + 1) + ' of ' + queue.length),
-        pill(previous.has(question.id) ? 'Review' : 'New')),
-      questionCard(question, {}, () => { if (!previous.has(question.id)) { previous.add(question.id); passed++; } }),
-      row(btn(index === queue.length - 1 ? 'Start another round' : 'Next exercise', () => {
-        if (index === queue.length - 1) {
-          notice(passed + ' new exercises attempted this round.');
-          passed = 0;
-        }
-        index = (index + 1) % queue.length;
-        draw(true);
+      el('h2', { class:'exercise-number' }, 'Exercise ' + (index + 1) + ' of ' + groups.length),
+      questionCard(practiceQuestion(groups[index], level, mode)),
+      row(btn('Next', () => {
+        index = (index + 1) % groups.length;
+        history.replaceState(history.state, '', '#/' + path + '/' + (index + 1));
+        draw();
+        activity.focus({ preventScroll:true });
+        activity.scrollIntoView({ block:'start' });
       }, 'button primary')));
-    if (focus) {
-      activity.focus({ preventScroll:true });
-      window.scrollTo(0, 0);
-    }
   }
-  activity.tabIndex = -1;
-  if (queue.length) draw();
-  return [link('← Learning library', 'learn/' + mode), heading(label,
-    'Start with exercises you haven’t tried, then revisit earlier ones.'),
-    queue.length ? activity : box(muted('Download or update a learning pack for your selected HSK levels.'),
-      link('Storage & downloads', 'settings', 'button primary'))];
+  if (groups.length) draw();
+  return [heading(label), picker,
+    el('nav', { class:'subnav', 'aria-label':'Exercise type' }, modes.map(([id,name]) =>
+      el('a', { href:'#/learn/' + id + '/' + level, 'aria-current':id === mode ? 'page' : null }, name))),
+    groups.length ? activity : box(muted('Download or update the ' + band(level) + ' learning pack to start practicing.'),
+      link('Storage & downloads', 'settings', 'button primary')),
+    row(link('Reading library', 'library'), link('Vocabulary list', 'vocabulary'))];
 }
 
-function learn(mode = 'reading') {
-  if (!modes.some(item => item[0] === mode)) mode = 'reading';
-  const topics = [...new Set(installedLessons().map(lesson => lesson.topic))];
-  const found = installedLessons().filter(lesson => isSelected(lesson.level) && (!state.filter.topic || lesson.topic === state.filter.topic) &&
-    (!state.filter.completion || (mode === 'reading' ? Boolean(state.personal.readings[lesson.id]?.complete)
-      : stats().some(attempt => attempt.correct && attempt.question.id === lesson.id + ':' + mode)) === (state.filter.completion === 'complete')));
-  const content = mode === 'vocabulary' ? vocabularyList() : found.length ? el('div', { class:'lesson-grid' }, found.map(lesson =>
-    box(row(pill(band(lesson.level)), pill(lesson.topic)), el('h3', {}, wordText(lesson.title, '', { title:lesson.title, text:lesson.text })),
-      muted(lesson.text.length + ' characters · ' + (mode === 'reading' ? lesson.questions.length + ' questions' : descriptions[mode])),
-      link([mode === 'reading' ? 'Open reading' : 'Start practice', icon('arrow')], toDetail(lesson.id, mode), 'button')))) :
-    box(el('h3', {}, 'No lessons in this view'), muted('Adjust your filters or download a learning pack.'), link('View downloads', 'settings', 'button primary'));
-  const available = practicePacks().reduce((count, pack) => count + pack.practice.length, 0);
-  return [heading('Learn', 'Read and practice across the levels you choose.'), levelFilter(),
-    el('nav', { class:'subnav', 'aria-label':'Practice type' }, modes.map(([id,label]) =>
-      el('a', { href:'#/learn/' + id, 'aria-current':id === mode ? 'page' : null }, label))),
-    box(el('h2', {}, 'Practice bank'),
-      muted(available ? available + ' exercises for your selected levels in this activity.'
-        : 'Download or update an HSK pack to access the exercise bank offline.'),
-      available ? link(['Start practice', icon('arrow')], 'practice/' + mode, 'button primary')
-        : link('Storage & downloads', 'settings', 'button')),
-    mode !== 'vocabulary' && row(field('Topic', select([['','All topics'], ...topics.map(topic => [topic,topic])], state.filter.topic, e => {
-      state.filter.topic = e.target.value; render();
-    })), field('Status', select([['','Any status'],['complete','Completed'],['incomplete','Incomplete']], state.filter.completion, e => {
-      state.filter.completion = e.target.value; render();
-    }))),
-    content];
+function library() {
+  const lessons = installedLessons().filter(lesson => isSelected(lesson.level));
+  return [heading('Reading library'), levelFilter(), lessons.length
+    ? el('div', { class:'lesson-grid' }, lessons.map(lesson => box(pill(band(lesson.level)),
+      el('h3', {}, wordText(lesson.title, '', { title:lesson.title, text:lesson.text })),
+      muted(lesson.text.length + ' characters · ' + lesson.questions.length + ' questions'),
+      link(['Open reading', icon('arrow')], toDetail(lesson.id), 'button'))))
+    : box(muted('Choose a downloaded HSK level or download a learning pack.'), link('View downloads', 'settings'))];
 }
 
 function vocabularyList() {
@@ -352,7 +330,7 @@ function vocabularyList() {
     !inventory.length && link('Download a learning pack', 'settings'));
 }
 
-function questionCard(q, context = {}, onAttempt) {
+function questionCard(q, context = {}) {
   const card = box();
   let choice = '';
   let pairs = new Map();
@@ -409,7 +387,6 @@ function questionCard(q, context = {}, onAttempt) {
       if (entry) record(entry, q.level, correct ? 'correct' : 'incorrect');
     }
     save();
-    onAttempt?.();
     submitted = true; submit.disabled = true; retry.hidden = false;
     feedback.replaceChildren(el('strong', {}, correct ? 'Correct' : 'Needs another look'),
       el('p', {}, interactive(q.explanation)),
@@ -452,7 +429,7 @@ function lessonScreen(id, mode) {
     }
   }
   const qs = questions(lesson, lesson.level).filter(q => reading ? q.kind === 'choice' : q.kind === mode);
-  return [link('← Learning library', 'learn/' + (reading ? 'reading' : mode)), row(pill(band(lesson.level)), pill(lesson.topic)),
+  return [link('← Reading library', 'library'), row(pill(band(lesson.level))),
     heading(wordText(lesson.title, 'lesson-title', ctx)),
     reading && box(el('article', { class:'reading-text' }, wordText(lesson.text, '', ctx)),
       el('details', { open:state.personal.prefs.pinyin }, el('summary', {}, 'Written pinyin'), muted(lesson.pinyin)),
@@ -570,14 +547,12 @@ function mistakes() {
     if (!last.has(attempt.question.id)) last.set(attempt.question.id, attempt);
     if (!attempt.correct && !wrong.has(attempt.question.id)) wrong.set(attempt.question.id, attempt);
   }
-  const topics = [...new Set([...wrong.values()].map(item => item.question.topic))];
   const results = [...wrong.values()].filter(({ question:q }) => (!filter.level || q.level === filter.level) &&
-    (!filter.kind || q.kind === filter.kind) && (!filter.topic || q.topic === filter.topic));
+    (!filter.kind || q.kind === filter.kind));
   const kinds = [['','All exercises'],['choice','Reading'],['blank','Fill in the blank'],['match','Matching'],['recall','Vocabulary']];
   return [heading('Mistake review', 'Retry questions you missed, including questions from removed packs.'),
     box(row(field('Level', select(levelOptions, filter.level, e => { filter.level = e.target.value; render(); })),
-      field('Exercise', select(kinds, filter.kind, e => { filter.kind = e.target.value; render(); })),
-      field('Topic', select([['','All topics'], ...topics.map(t => [t,t])], filter.topic, e => { filter.topic = e.target.value; render(); })))),
+      field('Exercise', select(kinds, filter.kind, e => { filter.kind = e.target.value; render(); })))),
     results.length ? results.map(({ question:q, answer, at }) => el('section', {},
       row(pill(last.get(q.id).correct ? 'Resolved' : 'To review'), muted(date(at)), el('span', {}, 'Previous answer: ', interactive(answer))),
       questionCard(q))) : box(muted('No mistakes match these filters.'))];
@@ -863,7 +838,7 @@ function settings() {
       row(btn('Export backup', exportData, 'button primary'), field('Import a JSON backup', importing)),
       row(btn('Reset progress', () => resetProgress(false), 'button danger', { disabled:Boolean(d) }),
         btn('Reset application', () => resetProgress(true), 'button danger', { disabled:Boolean(d) }))),
-    box(titleRow('Application & privacy'), muted('Mandarin Studio 0.2.1 · No accounts. Personal reading and progress stay in this browser.'),
+    box(titleRow('Application & privacy'), muted('Mandarin Studio 0.2.2 · No accounts. Personal reading and progress stay in this browser.'),
       row(btn('Check for application updates', safe(async () => {
         if (!state.registration) throw new Error('The browser has not registered the service worker.');
         await state.registration.update();
@@ -882,7 +857,7 @@ function applyPrefs() {
   document.documentElement.style.setProperty('--reading-spacing', p.spacing);
 }
 function showChrome(page) {
-  const active = ['lesson','practice'].includes(page) ? 'learn' : ['personal','review','mistakes'].includes(page) ? 'saved' : page;
+  const active = ['lesson','practice','library','vocabulary'].includes(page) ? 'learn' : ['personal','review','mistakes'].includes(page) ? 'saved' : page;
   replace(document.querySelector('#nav'),
     el('div', { class:'desktop-label' }, 'Study space'),
     navigation.map(([id,label,graphic]) => el('a', { href:'#/' + id, 'aria-current':active === id ? 'page' : null },
@@ -895,12 +870,13 @@ function showChrome(page) {
     el('a', { href:'#/settings', class:'top-settings', 'aria-label':'Settings' }, icon('gear'), el('span', {}, 'Settings'))));
 }
 function render(reset = false) {
-  const [page, id, mode] = route();
+  const [page, id, mode, number] = route();
   const canRestore = reset && (page === 'lesson' || page === 'personal');
   if (reset) session = null;
   source = {};
   showChrome(page || 'home');
-  const views = { home, learn:() => learn(id), practice:() => practiceScreen(id), lesson:() => lessonScreen(id, mode), dictionary,
+  const views = { home, learn:() => learn(id, mode, number), practice:() => learn(id, mode, number),
+    library, vocabulary:() => [heading('Vocabulary list'), levelFilter(), vocabularyList()], lesson:() => lessonScreen(id, mode), dictionary,
     saved:savedScreen, progress, settings, review, mistakes, personal:() => personal(id) };
   const view = Object.hasOwn(views,page) ? views[page] : home;
   main.replaceChildren(...view().flat().filter(item => item !== undefined && item !== null && item !== false));

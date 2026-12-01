@@ -26,14 +26,3 @@ export function practiceQuestion(group, level, mode) {
     pronunciation:pinyin, options:words, accepted:[word], explanation:word + ' — ' + pinyin + ' · ' + gloss,
   };
 }
-
-export function practiceQueue(packs, mode, attempts) {
-  const last = new Map();
-  for (const { question, at } of attempts) {
-    if (question.id.startsWith('practice:' + mode + ':')) {
-      last.set(question.id, Math.max(last.get(question.id) ?? 0, at));
-    }
-  }
-  return packs.flatMap(pack => (pack.practice ?? []).map(group => practiceQuestion(group, pack.level, mode)))
-    .sort((a,b) => (last.get(a.id) ?? -1) - (last.get(b.id) ?? -1));
-}
