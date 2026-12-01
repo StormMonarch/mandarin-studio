@@ -74,6 +74,7 @@ main { max-width:1180px; min-width:0; width:100%; padding:35px 38px 64px; margin
 .panel { min-width:0; padding:20px; border:1px solid var(--line); border-radius:14px; background:var(--card); display:grid; align-content:start; gap:11px; }
 .panel > p,.page-heading p,.panel > h3 { margin:0; }
 .tiles,.lesson-grid,.metric-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+.practice-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .lesson-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .metric-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .tile { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:11px; min-height:101px; border:1px solid var(--line); padding:15px; border-radius:12px; background:var(--card); text-decoration:none; color:var(--text); }
@@ -166,3 +167,5 @@ dialog .selection-action { position:sticky; left:0; transform:none; }
 
 .practice-session { display:grid; gap:14px; }
 .practice-session:focus { outline:none; }
+.practice-band { justify-self:start; }
+.exercise-number { margin:0; }

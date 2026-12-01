@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2
+
+- Open each activity directly at Exercise 1 for the selected HSK band. Next advances in order and wraps after Exercise 1,000.
+- Removed topic labels and filters. The reading library and vocabulary list have dedicated views.
+
 ## 0.2.1
 
 - Expanded each of the seven HSK bands to 1,000 bank exercises per activity, retaining previous exercise IDs and answers.

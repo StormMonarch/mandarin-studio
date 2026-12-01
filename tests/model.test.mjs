@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { Lexicon, tones } from '../src/lexicon.js';
 import { emptyPersonal, parseBackup, backup, mergePersonal, updateWord, recommendation, accepted } from '../src/model.js';
-import { PRACTICE_MODES, practiceQueue } from '../src/practice.js';
+import { PRACTICE_MODES, practiceQuestion } from '../src/practice.js';
 import { validatePack, validManifest, questions } from '../src/validate.js';
 
 const dictionary = [['考虑','考慮','kao3 lü4',['to consider']],['考','考','kao3',['test']],
@@ -73,7 +73,7 @@ test('every band has 1,000 exercises per activity and retains the earlier releas
     assert.deepEqual(pack.practice.slice(0, older.practice.length), older.practice);
   }
   for (const mode of PRACTICE_MODES) {
-    const questions = practiceQueue(bands, mode, []);
+    const questions = bands.flatMap(pack => pack.practice.map(group => practiceQuestion(group, pack.level, mode)));
     assert.equal(questions.length, 7000);
     assert.equal(new Set(questions.map(question => question.id)).size, 7000);
     const prompts = questions.map(question => JSON.stringify(
@@ -84,10 +84,9 @@ test('every band has 1,000 exercises per activity and retains the earlier releas
     const personal = emptyPersonal();
     personal.attempts.a = attempt;
     assert.deepEqual(parseBackup(backup(personal)).attempts.a, attempt);
-    assert.equal(practiceQueue(bands, mode, [attempt]).at(-1).id, question.id);
   }
   const original = JSON.parse(gunzipSync(readFileSync('public/resources/hsk-1.1.0.0.json.gz')));
   const originalMeta = { id:original.id, version:original.version, vocabulary:300, readings:2, exercises:8 };
   assert.equal(validatePack(original, originalMeta), original);
-  assert.deepEqual(practiceQueue([original], 'reading', []), []);
+  assert.equal(original.practice, undefined);
 });

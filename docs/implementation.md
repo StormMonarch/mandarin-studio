@@ -7,7 +7,7 @@ Mandarin Studio is an installable static PWA with offline reading, Chinese–Eng
 | Screen | Functions |
 | --- | --- |
 | Home | Continue reading, choose multiple HSK bands, open practice, review, and downloads |
-| Learn | Reading and topic filters, completion filters, new and cumulative vocabulary, cloze, and sentence-to-meaning matching |
+| Learn | Sequential practice by HSK band, with a reading library and new and cumulative vocabulary lists |
 | Dictionary | Simplified, traditional, pinyin, and English search, exact readings, glosses, related alternatives via segmentation, written pinyin, and recent lookups |
 | Saved | Saved definitions and source context, notes, filters, mastery, written recall, mistake retry, and personal passage library |
 | Progress | Reading completion and resume, accuracy, mastery distribution, and vocabulary counts by band |

@@ -81,6 +81,11 @@ try {
   await resource('HSK 3 learning pack').getByRole('checkbox').check();
   await page.getByRole('button',{ name:'Download selected' }).click();
   await installed('HSK 3 learning pack').waitFor();
+  for (const level of ['4', '5', '6', '7–9']) {
+    await resource('HSK ' + level + ' learning pack').getByRole('checkbox').check();
+  }
+  await page.getByRole('button',{ name:'Download selected' }).click();
+  await installed('HSK 7–9 learning pack').waitFor();
 
   await page.goto(base + '#/lesson/tea-shop/reading');
   await page.locator('.reading-text').waitFor();
@@ -120,29 +125,33 @@ try {
 
   await context.setOffline(true);
   await page.goto(base + '#/learn/reading');
-  await page.getByText('2000 exercises for your selected levels in this activity.').waitFor();
-  await page.getByRole('button',{ name:'HSK 2',exact:true }).click();
-  await page.getByText('1000 exercises for your selected levels in this activity.').waitFor();
-  await page.getByRole('button',{ name:'HSK 2',exact:true }).click();
-  await page.getByRole('link',{ name:'Start practice',exact:true }).click();
   const practice = page.locator('.practice-session');
-  await practice.getByText('Exercise 1 of 2000').waitFor();
+  const bandPicker = page.locator('.practice-band select');
+  await practice.getByText('Exercise 1 of 1000', { exact:true }).waitFor();
+  assert.equal(await bandPicker.inputValue(), '1');
+  assert.equal(await page.getByText('All topics', { exact:true }).count(), 0);
   const firstPrompt = await practice.locator('h3').textContent();
   await practice.getByRole('button',{ name:'Select answer A' }).click();
   await practice.getByRole('button',{ name:'Check answer' }).click();
   await practice.locator('.feedback strong').waitFor();
-  await practice.getByRole('button',{ name:'Next exercise' }).click();
-  await practice.getByText('Exercise 2 of 2000').waitFor();
+  await practice.getByRole('button',{ name:'Next', exact:true }).click();
+  await practice.getByText('Exercise 2 of 1000', { exact:true }).waitFor();
   const nextPrompt = await practice.locator('h3').textContent();
   assert.notEqual(firstPrompt, nextPrompt);
   await page.reload();
-  await practice.getByText('Exercise 1 of 2000').waitFor();
+  await practice.getByText('Exercise 2 of 1000', { exact:true }).waitFor();
   assert.equal(await practice.locator('h3').textContent(), nextPrompt);
-  for (const [mode, heading] of [['blank','Fill-in-the-blank practice'], ['match','Sentence matching practice'],
-    ['vocabulary','Vocabulary practice']]) {
-    await page.goto(base + '#/practice/' + mode);
-    await page.getByRole('heading', { name:heading, exact:true }).waitFor();
-    await practice.getByText('Exercise 1 of 2000').waitFor();
+  await bandPicker.selectOption('2');
+  await practice.getByText('Exercise 1 of 1000', { exact:true }).waitFor();
+  assert.equal(await bandPicker.inputValue(), '2');
+  for (const mode of ['reading','blank','match','vocabulary']) {
+    for (const level of ['1','2','3','4','5','6','7-9']) {
+      await page.goto(base + '#/learn/' + mode + '/' + level + '/1000');
+      await practice.getByText('Exercise 1000 of 1000', { exact:true }).waitFor();
+      assert.equal(await bandPicker.inputValue(), level);
+      await practice.getByRole('button',{ name:'Next', exact:true }).click();
+      await practice.getByText('Exercise 1 of 1000', { exact:true }).waitFor();
+    }
   }
   await page.goto(base + '#/lesson/tea-shop/reading');
   await page.reload();
