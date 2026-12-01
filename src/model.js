@@ -23,6 +23,9 @@ export function validQuestion(q) {
   return safeKeys(q) && ['choice', 'blank', 'match', 'recall'].includes(q.kind) &&
     strings(q.options) && strings(q.accepted) && q.accepted.length > 0 &&
     [q.id, q.prompt, q.explanation, q.level, q.topic].every(text) &&
+    ['instruction', 'pronunciation'].every(key => q[key] === undefined || text(q[key])) &&
+    (q.sources === undefined || Array.isArray(q.sources) && q.sources.every(pair =>
+      strings(pair) && pair.length === 2 && pair.every(id => /^\d+$/.test(id)))) &&
     (q.kind !== 'match' || Array.isArray(q.pairs) && q.pairs.length >= 2 &&
       q.pairs.every(pair => strings(pair) && pair.length === 2));
 }

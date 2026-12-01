@@ -1,3 +1,4 @@
+import { PRACTICE_MODES, practiceQueue } from './practice.js';
 import { read, write, clear, remove } from './db.js';
 import { installed, unpack, savedCatalog, refreshCatalog, install, uninstall } from './packs.js';
 import { questions } from './validate.js';
@@ -254,6 +255,46 @@ function home() {
   ];
 }
 
+function practicePacks() {
+  return [...state.packs.values()].filter(pack => pack.practice?.length && isSelected(pack.level));
+}
+
+function practiceScreen(mode) {
+  if (!PRACTICE_MODES.includes(mode)) return learn();
+  const label = { reading:'Reading practice', blank:'Fill-in-the-blank practice', match:'Sentence matching practice',
+    vocabulary:'Vocabulary practice' }[mode];
+  const queue = practiceQueue(practicePacks(), mode, stats());
+  const previous = new Set(stats().map(attempt => attempt.question.id));
+  let index = 0;
+  let passed = 0;
+  const activity = el('div', { class:'practice-session' });
+  function draw(focus = false) {
+    const question = queue[index];
+    replace(activity,
+      row(pill(band(question.level)), muted('Exercise ' + (index + 1) + ' of ' + queue.length),
+        pill(previous.has(question.id) ? 'Review' : 'New')),
+      questionCard(question, {}, () => { if (!previous.has(question.id)) { previous.add(question.id); passed++; } }),
+      row(btn(index === queue.length - 1 ? 'Start another round' : 'Next exercise', () => {
+        if (index === queue.length - 1) {
+          notice(passed + ' new exercises attempted this round.');
+          passed = 0;
+        }
+        index = (index + 1) % queue.length;
+        draw(true);
+      }, 'button primary')));
+    if (focus) {
+      activity.focus({ preventScroll:true });
+      window.scrollTo(0, 0);
+    }
+  }
+  activity.tabIndex = -1;
+  if (queue.length) draw();
+  return [link('← Learning library', 'learn/' + mode), heading(label,
+    'Start with exercises you haven’t tried, then revisit earlier ones.'),
+    queue.length ? activity : box(muted('Download or update a learning pack for your selected HSK levels.'),
+      link('Storage & downloads', 'settings', 'button primary'))];
+}
+
 function learn(mode = 'reading') {
   if (!modes.some(item => item[0] === mode)) mode = 'reading';
   const topics = [...new Set(installedLessons().map(lesson => lesson.topic))];
@@ -265,9 +306,15 @@ function learn(mode = 'reading') {
       muted(lesson.text.length + ' characters · ' + (mode === 'reading' ? lesson.questions.length + ' questions' : descriptions[mode])),
       link([mode === 'reading' ? 'Open reading' : 'Start practice', icon('arrow')], toDetail(lesson.id, mode), 'button')))) :
     box(el('h3', {}, 'No lessons in this view'), muted('Adjust your filters or download a learning pack.'), link('View downloads', 'settings', 'button primary'));
+  const available = practicePacks().reduce((count, pack) => count + pack.practice.length, 0);
   return [heading('Learn', 'Read and practice across the levels you choose.'), levelFilter(),
     el('nav', { class:'subnav', 'aria-label':'Practice type' }, modes.map(([id,label]) =>
       el('a', { href:'#/learn/' + id, 'aria-current':id === mode ? 'page' : null }, label))),
+    box(el('h2', {}, 'Practice bank'),
+      muted(available ? available + ' exercises for your selected levels in this activity.'
+        : 'Download or update an HSK pack to access the exercise bank offline.'),
+      available ? link(['Start practice', icon('arrow')], 'practice/' + mode, 'button primary')
+        : link('Storage & downloads', 'settings', 'button')),
     mode !== 'vocabulary' && row(field('Topic', select([['','All topics'], ...topics.map(topic => [topic,topic])], state.filter.topic, e => {
       state.filter.topic = e.target.value; render();
     })), field('Status', select([['','Any status'],['complete','Completed'],['incomplete','Incomplete']], state.filter.completion, e => {
@@ -305,7 +352,7 @@ function vocabularyList() {
     !inventory.length && link('Download a learning pack', 'settings'));
 }
 
-function questionCard(q, context = {}) {
+function questionCard(q, context = {}, onAttempt) {
   const card = box();
   let choice = '';
   let pairs = new Map();
@@ -362,6 +409,7 @@ function questionCard(q, context = {}) {
       if (entry) record(entry, q.level, correct ? 'correct' : 'incorrect');
     }
     save();
+    onAttempt?.();
     submitted = true; submit.disabled = true; retry.hidden = false;
     feedback.replaceChildren(el('strong', {}, correct ? 'Correct' : 'Needs another look'),
       el('p', {}, interactive(q.explanation)),
@@ -370,8 +418,15 @@ function questionCard(q, context = {}) {
     feedback.className = 'feedback ' + (correct ? 'correct' : 'incorrect');
   });
   draw();
-  card.append(el('h3', {}, han.test(q.prompt) ? wordText(q.prompt, '', context) : q.prompt),
-    form);
+  card.append(el('h3', {}, han.test(q.prompt) ? wordText(q.prompt, '', context) : q.prompt));
+  if (q.instruction) card.append(el('p', {}, interactive(q.instruction)));
+  if (q.pronunciation) card.append(el('p', {}, pinyinText(q.pronunciation)));
+  card.append(form);
+  if (q.sources?.length) card.append(el('details', {}, el('summary', {}, 'Tatoeba sentence credits'),
+    muted('Sentences and translations by the contributors listed on Tatoeba.'),
+    el('ol', {}, q.sources.map(([chinese, english]) => el('li', {},
+      el('a', { href:'https://tatoeba.org/en/sentences/show/' + chinese, target:'_blank', rel:'noopener noreferrer' }, 'Chinese sentence'),
+      ' · ', el('a', { href:'https://tatoeba.org/en/sentences/show/' + english, target:'_blank', rel:'noopener noreferrer' }, 'English translation'))))));
   form.append(response, row(submit, retry), feedback);
   return card;
 }
@@ -808,7 +863,7 @@ function settings() {
       row(btn('Export backup', exportData, 'button primary'), field('Import a JSON backup', importing)),
       row(btn('Reset progress', () => resetProgress(false), 'button danger', { disabled:Boolean(d) }),
         btn('Reset application', () => resetProgress(true), 'button danger', { disabled:Boolean(d) }))),
-    box(titleRow('Application & privacy'), muted('Mandarin Studio 0.1.0 · No accounts. Personal reading and progress stay in this browser.'),
+    box(titleRow('Application & privacy'), muted('Mandarin Studio 0.2.1 · No accounts. Personal reading and progress stay in this browser.'),
       row(btn('Check for application updates', safe(async () => {
         if (!state.registration) throw new Error('The browser has not registered the service worker.');
         await state.registration.update();
@@ -827,7 +882,7 @@ function applyPrefs() {
   document.documentElement.style.setProperty('--reading-spacing', p.spacing);
 }
 function showChrome(page) {
-  const active = ['lesson'].includes(page) ? 'learn' : ['personal','review','mistakes'].includes(page) ? 'saved' : page;
+  const active = ['lesson','practice'].includes(page) ? 'learn' : ['personal','review','mistakes'].includes(page) ? 'saved' : page;
   replace(document.querySelector('#nav'),
     el('div', { class:'desktop-label' }, 'Study space'),
     navigation.map(([id,label,graphic]) => el('a', { href:'#/' + id, 'aria-current':active === id ? 'page' : null },
@@ -845,7 +900,7 @@ function render(reset = false) {
   if (reset) session = null;
   source = {};
   showChrome(page || 'home');
-  const views = { home, learn:() => learn(id), lesson:() => lessonScreen(id, mode), dictionary,
+  const views = { home, learn:() => learn(id), practice:() => practiceScreen(id), lesson:() => lessonScreen(id, mode), dictionary,
     saved:savedScreen, progress, settings, review, mistakes, personal:() => personal(id) };
   const view = Object.hasOwn(views,page) ? views[page] : home;
   main.replaceChildren(...view().flat().filter(item => item !== undefined && item !== null && item !== false));

@@ -1,6 +1,6 @@
 {
   "name": "mandarin-studio",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,5 +10,7 @@
     "test:browser": "node tests/browser.mjs",
     "import:data": "python3 scripts/import-data.py"
   },
-  "devDependencies": {"playwright": "1.61.1"}
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
 }

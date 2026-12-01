@@ -8,6 +8,8 @@ from pathlib import Path
 import sys
 import tarfile
 
+from practice_data import build_groups
+
 ROOT = Path(__file__).resolve().parents[1]
 
 def read_json(archive, name):
@@ -29,7 +31,7 @@ def write_pack(key, version, body, counts):
     return dict(id=key, version=version, path=path, bytes=len(data),
                 installedBytes=len(raw), sha256=hashlib.sha256(data).hexdigest(), **counts)
 
-dictionary, syllabus = sys.argv[1:]
+dictionary, syllabus, sentence_archive = sys.argv[1:]
 output = ROOT / 'public/resources'
 output.mkdir(parents=True, exist_ok=True)
 entries = [[row['simplified'], row['traditional'], row['pinyin'], row['english']]
@@ -44,6 +46,10 @@ assert len(words) == 11000 and len({row['word'] for row in words}) == 10896
 levels = ('1', '2', '3', '4', '5', '6', '7-9')
 expected = (300, 200, 500, 1000, 1600, 1800, 5600)
 assert [sum(row['level'] == level for row in words) for level in levels] == list(expected)
+# Seed from the committed release so restored attempts retain the exact same IDs.
+baseline = {level: json.loads(gzip.decompress((output / f'hsk-{level}.1.1.0.json.gz').read_bytes()))['practice']
+            for level in levels}
+practice = dict(build_groups(words, entries, read_json(sentence_archive, 'sentences.json'), baseline))
 lessons = json.loads((ROOT / 'content/lessons.json').read_text())
 manifest = [write_pack('dictionary', '2025.12.13', dict(entries=entries),
                        dict(date='2025-12-13', vocabulary=len(entries), readings=0, exercises=0))]
@@ -59,7 +65,7 @@ for number, level in enumerate(levels):
                    f"hsk2025:{level}:{row['index']}"] for row in words if row['level'] == level]
     assert len({row[3] for row in vocabulary}) == expected[number]
     assert vocabulary and content
-    manifest.append(write_pack(f'hsk-{level}', '1.0.0', dict(level=level, vocabulary=vocabulary, lessons=content),
+    manifest.append(write_pack(f'hsk-{level}', '1.2.0', dict(level=level, vocabulary=vocabulary, lessons=content, practice=practice[level]),
                                dict(date='2026-12-01', vocabulary=len(vocabulary), readings=len(content),
-                                    exercises=sum(len(r['questions']) + 2 for r in content))))
+                                    exercises=sum(len(r['questions']) + 2 for r in content) + 4 * len(practice[level]))))
 (output / 'manifest.json').write_bytes(encode(dict(schema=1, packs=manifest)))
