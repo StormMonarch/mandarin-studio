@@ -169,3 +169,7 @@ dialog .selection-action { position:sticky; left:0; transform:none; }
 .practice-session:focus { outline:none; }
 .practice-band { justify-self:start; }
 .exercise-number { margin:0; }
+
+.exercise-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.exercise-tile { min-height:52px; padding:6px 2px; font:600 clamp(1.05rem,3vw,1.55rem) Georgia,serif; font-variant-numeric:lining-nums tabular-nums; }
+.exercise-tile[aria-current=true],.exercise-tile[aria-current=true]:hover { background:var(--accent); color:var(--card); border-color:var(--accent); }

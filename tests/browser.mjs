@@ -141,6 +141,21 @@ try {
   await page.reload();
   await practice.getByText('Exercise 2 of 1000', { exact:true }).waitFor();
   assert.equal(await practice.locator('h3').textContent(), nextPrompt);
+  const grid = page.getByRole('group', { name:'Exercise numbers', exact:true });
+  const ranges = page.locator('select').filter({ has:page.locator('option[value="49"]') });
+  assert.equal(await grid.getByRole('button').count(), 20);
+  await grid.getByRole('button', { name:'Exercise 20', exact:true }).click();
+  await practice.getByText('Exercise 20 of 1000', { exact:true }).waitFor();
+  await practice.getByRole('button', { name:'Next', exact:true }).click();
+  await practice.getByText('Exercise 21 of 1000', { exact:true }).waitFor();
+  assert.equal(await ranges.inputValue(), '1');
+  await practice.getByRole('button', { name:'Exercise numbers', exact:true }).click();
+  await ranges.selectOption('49');
+  await grid.getByRole('button', { name:'Exercise 997', exact:true }).click();
+  await practice.getByText('Exercise 997 of 1000', { exact:true }).waitFor();
+  assert.equal(await grid.getByRole('button', { name:'Exercise 997', exact:true }).getAttribute('aria-current'), 'true');
+  await page.reload();
+  await practice.getByText('Exercise 997 of 1000', { exact:true }).waitFor();
   await bandPicker.selectOption('2');
   await practice.getByText('Exercise 1 of 1000', { exact:true }).waitFor();
   assert.equal(await bandPicker.inputValue(), '2');
@@ -149,6 +164,7 @@ try {
       await page.goto(base + '#/learn/' + mode + '/' + level + '/1000');
       await practice.getByText('Exercise 1000 of 1000', { exact:true }).waitFor();
       assert.equal(await bandPicker.inputValue(), level);
+      assert.equal(await grid.getByRole('button', { name:'Exercise 1000', exact:true }).getAttribute('aria-current'), 'true');
       await practice.getByRole('button',{ name:'Next', exact:true }).click();
       await practice.getByText('Exercise 1 of 1000', { exact:true }).waitFor();
     }

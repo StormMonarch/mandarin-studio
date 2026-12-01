@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- Added a numbered grid and range selector for jumping directly to any exercise in each HSK band and activity.
+
 ## 0.2.2
 
 - Open each activity directly at Exercise 1 for the selected HSK band. Next advances in order and wraps after Exercise 1,000.

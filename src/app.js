@@ -270,23 +270,52 @@ function learn(mode, requestedLevel, number) {
   const picker = field('HSK band', select(levels, level, event => go('learn/' + mode + '/' + event.target.value)));
   picker.classList.add('practice-band');
   const activity = el('div', { class:'practice-session', tabindex:-1 });
+  const pageSize = 20;
+  const grid = el('div', { class:'exercise-grid', role:'group', 'aria-label':'Exercise numbers' });
+  const ranges = Array.from({ length:Math.ceil(groups.length / pageSize) }, (_, page) => {
+    const first = page * pageSize + 1;
+    return [String(page), first + '–' + Math.min(first + pageSize - 1, groups.length)];
+  });
+  const rangeSelect = select(ranges, String(Math.floor(index / pageSize)), event => drawGrid(Number(event.target.value)));
+  const exercisePicker = box(row(el('h2', { class:'exercise-number' }, 'Choose an exercise'),
+    field('Exercise range', rangeSelect)), grid);
+
+  function drawGrid(page) {
+    const start = page * pageSize;
+    rangeSelect.value = String(page);
+    replace(grid, Array.from({ length:Math.min(pageSize, groups.length - start) }, (_, offset) => {
+      const target = start + offset;
+      const label = String(target + 1);
+      return btn(label, () => openExercise(target), 'button exercise-tile', {
+        'aria-label':'Exercise ' + label, 'aria-current':target === index ? 'true' : null,
+      });
+    }));
+  }
+  function openExercise(target) {
+    if (index !== target) {
+      index = target;
+      history.replaceState(history.state, '', '#/' + path + '/' + (index + 1));
+      draw();
+    }
+    activity.focus({ preventScroll:true });
+    activity.scrollIntoView({ block:'start' });
+  }
   function draw() {
+    drawGrid(Math.floor(index / pageSize));
     replace(activity,
       el('h2', { class:'exercise-number' }, 'Exercise ' + (index + 1) + ' of ' + groups.length),
       questionCard(practiceQuestion(groups[index], level, mode)),
-      row(btn('Next', () => {
-        index = (index + 1) % groups.length;
-        history.replaceState(history.state, '', '#/' + path + '/' + (index + 1));
-        draw();
-        activity.focus({ preventScroll:true });
-        activity.scrollIntoView({ block:'start' });
-      }, 'button primary')));
+      row(btn('Next', () => openExercise((index + 1) % groups.length), 'button primary'),
+        btn('Exercise numbers', () => {
+          rangeSelect.focus({ preventScroll:true });
+          exercisePicker.scrollIntoView({ block:'start' });
+        })));
   }
   if (groups.length) draw();
   return [heading(label), picker,
     el('nav', { class:'subnav', 'aria-label':'Exercise type' }, modes.map(([id,name]) =>
       el('a', { href:'#/learn/' + id + '/' + level, 'aria-current':id === mode ? 'page' : null }, name))),
-    groups.length ? activity : box(muted('Download or update the ' + band(level) + ' learning pack to start practicing.'),
+    groups.length ? [exercisePicker, activity] : box(muted('Download or update the ' + band(level) + ' learning pack to start practicing.'),
       link('Storage & downloads', 'settings', 'button primary')),
     row(link('Reading library', 'library'), link('Vocabulary list', 'vocabulary'))];
 }
@@ -838,7 +867,7 @@ function settings() {
       row(btn('Export backup', exportData, 'button primary'), field('Import a JSON backup', importing)),
       row(btn('Reset progress', () => resetProgress(false), 'button danger', { disabled:Boolean(d) }),
         btn('Reset application', () => resetProgress(true), 'button danger', { disabled:Boolean(d) }))),
-    box(titleRow('Application & privacy'), muted('Mandarin Studio 0.2.2 · No accounts. Personal reading and progress stay in this browser.'),
+    box(titleRow('Application & privacy'), muted('Mandarin Studio 0.2.3 · No accounts. Personal reading and progress stay in this browser.'),
       row(btn('Check for application updates', safe(async () => {
         if (!state.registration) throw new Error('The browser has not registered the service worker.');
         await state.registration.update();
