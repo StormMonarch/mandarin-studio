@@ -1,3 +1,4 @@
+import { PRACTICE_MODES, practiceQuestion } from './practice.js';
 import { LEVELS, validEntry, validQuestion } from './model.js';
 
 const ids = ['dictionary', ...LEVELS.map(level => 'hsk-' + level)];
@@ -28,6 +29,16 @@ export function validManifest(manifest) {
       [p.vocabulary, p.readings, p.exercises].every(size) && /^\d{4}-\d{2}-\d{2}$/.test(p.date));
 }
 
+function validPractice(groups, level) {
+  return Array.isArray(groups) && groups.every(group =>
+    Array.isArray(group) && group.length === 3 &&
+    group.every(row => Array.isArray(row) && row.length === 7 && row.every(text) &&
+      /^\d+$/.test(row[0]) && /^\d+$/.test(row[2]) && row[1].includes(row[4])) &&
+    [0, 1, 3, 4].every(index => new Set(group.map(row => row[index])).size === group.length) &&
+    PRACTICE_MODES.every(mode => validQuestion(practiceQuestion(group, level, mode)))) &&
+    new Set(groups.flatMap(group => group.map(row => row[0]))).size === groups.length * 3;
+}
+
 export function validatePack(pack, meta) {
   if (pack?.schema !== 1 || pack.id !== meta.id || pack.version !== meta.version) {
     throw new Error('This resource is incompatible with the app.');
@@ -44,6 +55,8 @@ export function validatePack(pack, meta) {
         !/^[a-z\d-]+$/.test(l.id) || !Array.isArray(l.targets) || !l.targets.every(text) ||
         !Array.isArray(l.questions) || !Array.isArray(l.blank) || !Array.isArray(l.pairs)) return false;
       try { return questions(l, pack.level).every(validQuestion); } catch { return false; }
-    }) && pack.lessons.reduce((sum, l) => sum + l.questions.length + 2, 0) === meta.exercises) return pack;
+    }) && (pack.practice === undefined || validPractice(pack.practice, pack.level)) &&
+    pack.lessons.reduce((sum, l) => sum + l.questions.length + 2, 0) +
+      PRACTICE_MODES.length * (pack.practice?.length ?? 0) === meta.exercises) return pack;
   throw new Error('This resource failed content validation.');
 }

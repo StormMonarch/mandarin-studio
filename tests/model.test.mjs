@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { Lexicon, tones } from '../src/lexicon.js';
 import { emptyPersonal, parseBackup, backup, mergePersonal, updateWord, recommendation, accepted } from '../src/model.js';
+import { PRACTICE_MODES, practiceQueue } from '../src/practice.js';
 import { validatePack, validManifest, questions } from '../src/validate.js';
 
 const dictionary = [['考虑','考慮','kao3 lü4',['to consider']],['考','考','kao3',['test']],
@@ -59,4 +60,28 @@ test('all generated packs validate and incompatible content is rejected', () => 
     assert.throws(() => validatePack({ ...pack, schema:2 },meta));
     for (const lesson of pack.lessons ?? []) assert.equal(questions(lesson, pack.level).length, 4);
   }
+});
+
+test('each activity has 1,000 distinct exercises and unseen activities come first', () => {
+  const { packs } = JSON.parse(readFileSync('public/resources/manifest.json'));
+  const bands = packs.filter(pack => pack.id.startsWith('hsk-')).map(meta =>
+    JSON.parse(gunzipSync(readFileSync('public/resources/' + meta.path))));
+  assert.deepEqual(bands.map(pack => pack.practice.length), [125, 125, 140, 145, 150, 150, 165]);
+  for (const mode of PRACTICE_MODES) {
+    const questions = practiceQueue(bands, mode, []);
+    assert.equal(questions.length, 1000);
+    assert.equal(new Set(questions.map(question => question.id)).size, 1000);
+    assert.equal(new Set(questions.map(question => JSON.stringify(
+      [question.prompt, question.instruction, question.pronunciation, question.pairs, question.options]))).size, 1000);
+    const [question] = questions;
+    const attempt = { question, at:1, answer:'test', correct:false };
+    const personal = emptyPersonal();
+    personal.attempts.a = attempt;
+    assert.deepEqual(parseBackup(backup(personal)).attempts.a, attempt);
+    assert.equal(practiceQueue(bands, mode, [attempt]).at(-1).id, question.id);
+  }
+  const original = JSON.parse(gunzipSync(readFileSync('public/resources/hsk-1.1.0.0.json.gz')));
+  const originalMeta = { id:original.id, version:original.version, vocabulary:300, readings:2, exercises:8 };
+  assert.equal(validatePack(original, originalMeta), original);
+  assert.deepEqual(practiceQueue([original], 'reading', []), []);
 });

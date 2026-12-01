@@ -163,3 +163,6 @@ dialog .selection-action { position:sticky; left:0; transform:none; }
 }
 @media(max-width:350px) { .lesson-grid,.match-columns { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; } }
+
+.practice-session { display:grid; gap:14px; }
+.practice-session:focus { outline:none; }
