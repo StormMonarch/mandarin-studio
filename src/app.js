@@ -863,7 +863,7 @@ function settings() {
       row(btn('Export backup', exportData, 'button primary'), field('Import a JSON backup', importing)),
       row(btn('Reset progress', () => resetProgress(false), 'button danger', { disabled:Boolean(d) }),
         btn('Reset application', () => resetProgress(true), 'button danger', { disabled:Boolean(d) }))),
-    box(titleRow('Application & privacy'), muted('Mandarin Studio 0.2.0 · No accounts. Personal reading and progress stay in this browser.'),
+    box(titleRow('Application & privacy'), muted('Mandarin Studio 0.2.1 · No accounts. Personal reading and progress stay in this browser.'),
       row(btn('Check for application updates', safe(async () => {
         if (!state.registration) throw new Error('The browser has not registered the service worker.');
         await state.registration.update();

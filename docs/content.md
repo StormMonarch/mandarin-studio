@@ -20,6 +20,7 @@ With Python 3 and npm, run from the repository root:
 npm pack cedict-json@1.3.20251213 --pack-destination /tmp
 curl -fL https://raw.githubusercontent.com/harukicoder/hsk30/90c82a2f77ed8b75c989e613374b207809ea2ae8/corpus/syllabus2025/syllabus2025_entries.tsv \
   -o /tmp/mandarin-syllabus.tsv
+python3 -m pip install opencc-python-reimplemented==0.1.7
 npm pack tatoeba-sentence-pairs-in-mandarin-chinese-english@0.20260520.0 --pack-destination /tmp
 npm run import:data -- /tmp/cedict-json-1.3.20251213.tgz /tmp/mandarin-syllabus.tsv \
   /tmp/tatoeba-sentence-pairs-in-mandarin-chinese-english-0.20260520.0.tgz
@@ -33,8 +34,8 @@ The generator emits versioned gzip resources and a catalog with resource ID, ver
 
 ## Sentence practice bank
 
-HSK packs 1.1.0 include 1,000 bilingual exercise groups across seven bands. Each group supplies one reading interpretation question, one cloze with English and pinyin cues, one three-pair matching exercise, and one vocabulary recognition question. Counts per activity are 125, 125, 140, 145, 150, 150, and 165 for HSK 1, 2, 3, 4, 5, 6, and 7–9 respectively. The reading bank uses individual sentences; the authored passages remain in the reading library.
+HSK packs 1.2.0 contain 1,000 bilingual exercise groups **in each** of seven bands. Each group supplies one reading interpretation question, one cloze with English and pinyin cues, one three-pair matching exercise, and one vocabulary recognition question. That gives 4,000 bank exercises per band and 28,000 in total. Each group has a distinct anchor sentence. Matching sets reuse some supporting sentences in different combinations. The reading bank uses individual sentences; the authored passages remain in the reading library. The importer uses the committed 1.1.0 groups as a baseline to preserve existing exercise IDs and answers.
 
-The pinned export supplies sentence IDs and text from [Tatoeba](https://tatoeba.org/). Each exercise credits the relevant contributors via links to the original sentences and translations. Tatoeba text is generally under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/), with individual terms available on Tatoeba. Mandarin Studio uses the original sentence text except where displaying a blank. Vocabulary glosses come from CC-CEDICT under the dictionary terms above. The data import uses the export at build time only.
+The pinned export supplies sentence IDs and text from [Tatoeba](https://tatoeba.org/). Each exercise credits the relevant contributors via links to the original sentences and translations. Tatoeba text is generally under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/), with individual terms available on Tatoeba. Mandarin Studio uses the original English sentence and normalizes new Chinese examples to simplified script with OpenCC before use. Vocabulary glosses come from CC-CEDICT under the dictionary terms above. The data import uses the export at build time only.
 
 `scripts/practice_data.py` selects distinct source sentences and assigns bands by the highest HSK word in greedy syllabus segmentation. This is an estimated exercise level. The selection applies script, length, content, and vocabulary-diversity filters. It has not been individually reviewed by a Mandarin educator. Stable practice IDs use the activity and original Chinese sentence ID. Preserve these IDs when polishing existing exercises.

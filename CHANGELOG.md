@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Expanded each of the seven HSK bands to 1,000 bank exercises per activity, retaining previous exercise IDs and answers.
+
 ## 0.2.0
 
 - Added 1,000 sentence-reading, cloze, matching, and vocabulary exercises per activity across HSK 1–6 and 7–9.

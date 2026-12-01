@@ -62,17 +62,23 @@ test('all generated packs validate and incompatible content is rejected', () => 
   }
 });
 
-test('each activity has 1,000 distinct exercises and unseen activities come first', () => {
+test('every band has 1,000 exercises per activity and retains the earlier release', () => {
   const { packs } = JSON.parse(readFileSync('public/resources/manifest.json'));
   const bands = packs.filter(pack => pack.id.startsWith('hsk-')).map(meta =>
     JSON.parse(gunzipSync(readFileSync('public/resources/' + meta.path))));
-  assert.deepEqual(bands.map(pack => pack.practice.length), [125, 125, 140, 145, 150, 150, 165]);
+  assert.equal(bands.length, 7);
+  for (const pack of bands) {
+    assert.equal(pack.practice.length, 1000);
+    const older = JSON.parse(gunzipSync(readFileSync('public/resources/' + pack.id + '.1.1.0.json.gz')));
+    assert.deepEqual(pack.practice.slice(0, older.practice.length), older.practice);
+  }
   for (const mode of PRACTICE_MODES) {
     const questions = practiceQueue(bands, mode, []);
-    assert.equal(questions.length, 1000);
-    assert.equal(new Set(questions.map(question => question.id)).size, 1000);
-    assert.equal(new Set(questions.map(question => JSON.stringify(
-      [question.prompt, question.instruction, question.pronunciation, question.pairs, question.options]))).size, 1000);
+    assert.equal(questions.length, 7000);
+    assert.equal(new Set(questions.map(question => question.id)).size, 7000);
+    const prompts = questions.map(question => JSON.stringify(
+      question.kind === 'match' ? [...question.pairs].sort() : [question.prompt, question.instruction, question.pronunciation]));
+    assert.equal(new Set(prompts).size, 7000);
     const [question] = questions;
     const attempt = { question, at:1, answer:'test', correct:false };
     const personal = emptyPersonal();

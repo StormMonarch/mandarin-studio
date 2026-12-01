@@ -120,26 +120,29 @@ try {
 
   await context.setOffline(true);
   await page.goto(base + '#/learn/reading');
-  await page.getByText('250 exercises for your selected levels in this activity.').waitFor();
+  await page.getByText('2000 exercises for your selected levels in this activity.').waitFor();
+  await page.getByRole('button',{ name:'HSK 2',exact:true }).click();
+  await page.getByText('1000 exercises for your selected levels in this activity.').waitFor();
+  await page.getByRole('button',{ name:'HSK 2',exact:true }).click();
   await page.getByRole('link',{ name:'Start practice',exact:true }).click();
   const practice = page.locator('.practice-session');
-  await practice.getByText('Exercise 1 of 250').waitFor();
+  await practice.getByText('Exercise 1 of 2000').waitFor();
   const firstPrompt = await practice.locator('h3').textContent();
   await practice.getByRole('button',{ name:'Select answer A' }).click();
   await practice.getByRole('button',{ name:'Check answer' }).click();
   await practice.locator('.feedback strong').waitFor();
   await practice.getByRole('button',{ name:'Next exercise' }).click();
-  await practice.getByText('Exercise 2 of 250').waitFor();
+  await practice.getByText('Exercise 2 of 2000').waitFor();
   const nextPrompt = await practice.locator('h3').textContent();
   assert.notEqual(firstPrompt, nextPrompt);
   await page.reload();
-  await practice.getByText('Exercise 1 of 250').waitFor();
+  await practice.getByText('Exercise 1 of 2000').waitFor();
   assert.equal(await practice.locator('h3').textContent(), nextPrompt);
   for (const [mode, heading] of [['blank','Fill-in-the-blank practice'], ['match','Sentence matching practice'],
     ['vocabulary','Vocabulary practice']]) {
     await page.goto(base + '#/practice/' + mode);
     await page.getByRole('heading', { name:heading, exact:true }).waitFor();
-    await practice.getByText('Exercise 1 of 250').waitFor();
+    await practice.getByText('Exercise 1 of 2000').waitFor();
   }
   await page.goto(base + '#/lesson/tea-shop/reading');
   await page.reload();

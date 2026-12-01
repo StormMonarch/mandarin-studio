@@ -46,7 +46,10 @@ assert len(words) == 11000 and len({row['word'] for row in words}) == 10896
 levels = ('1', '2', '3', '4', '5', '6', '7-9')
 expected = (300, 200, 500, 1000, 1600, 1800, 5600)
 assert [sum(row['level'] == level for row in words) for level in levels] == list(expected)
-practice = dict(build_groups(words, entries, read_json(sentence_archive, 'sentences.json')))
+# Seed from the committed release so restored attempts retain the exact same IDs.
+baseline = {level: json.loads(gzip.decompress((output / f'hsk-{level}.1.1.0.json.gz').read_bytes()))['practice']
+            for level in levels}
+practice = dict(build_groups(words, entries, read_json(sentence_archive, 'sentences.json'), baseline))
 lessons = json.loads((ROOT / 'content/lessons.json').read_text())
 manifest = [write_pack('dictionary', '2025.12.13', dict(entries=entries),
                        dict(date='2025-12-13', vocabulary=len(entries), readings=0, exercises=0))]
@@ -62,7 +65,7 @@ for number, level in enumerate(levels):
                    f"hsk2025:{level}:{row['index']}"] for row in words if row['level'] == level]
     assert len({row[3] for row in vocabulary}) == expected[number]
     assert vocabulary and content
-    manifest.append(write_pack(f'hsk-{level}', '1.1.0', dict(level=level, vocabulary=vocabulary, lessons=content, practice=practice[level]),
+    manifest.append(write_pack(f'hsk-{level}', '1.2.0', dict(level=level, vocabulary=vocabulary, lessons=content, practice=practice[level]),
                                dict(date='2026-12-01', vocabulary=len(vocabulary), readings=len(content),
                                     exercises=sum(len(r['questions']) + 2 for r in content) + 4 * len(practice[level]))))
 (output / 'manifest.json').write_bytes(encode(dict(schema=1, packs=manifest)))

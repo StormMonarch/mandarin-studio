@@ -36,7 +36,8 @@ function validPractice(groups, level) {
       /^\d+$/.test(row[0]) && /^\d+$/.test(row[2]) && row[1].includes(row[4])) &&
     [0, 1, 3, 4].every(index => new Set(group.map(row => row[index])).size === group.length) &&
     PRACTICE_MODES.every(mode => validQuestion(practiceQuestion(group, level, mode)))) &&
-    new Set(groups.flatMap(group => group.map(row => row[0]))).size === groups.length * 3;
+    new Set(groups.map(group => group[0][0])).size === groups.length &&
+    new Set(groups.map(group => group.map(row => row[0]).sort().join(':'))).size === groups.length;
 }
 
 export function validatePack(pack, meta) {

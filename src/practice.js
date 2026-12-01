@@ -22,7 +22,7 @@ export function practiceQuestion(group, level, mode) {
     accepted:['All pairs matched'], explanation:'Review the correct pairs below.',
   };
   return {
-    ...common, kind:'choice', prompt:gloss, instruction:'Choose the Chinese word for this dictionary clue.',
+    ...common, kind:'choice', prompt:sentence, instruction:'Choose the word that matches this dictionary clue: ' + gloss,
     pronunciation:pinyin, options:words, accepted:[word], explanation:word + ' — ' + pinyin + ' · ' + gloss,
   };
 }
