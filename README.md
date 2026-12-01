@@ -1,8 +1,48 @@
 # Mandarin Studio · 每日中文
 
-A static, offline-first Mandarin study app for iPhone, iPad, and desktop. Read Chinese, look up words and selections, practice comprehension, and keep a personal vocabulary bank on your device.
+Mandarin Studio is an offline-first Mandarin study app for iPhone, iPad, and desktop. Practice at your own pace, look up Chinese as you read, and keep vocabulary and progress in your browser or installed app.
+
+**[Open Mandarin Studio](https://stormmonarch.github.io/mandarin-studio/)** · [Changelog](CHANGELOG.md)
+
+## Get started
+
+1. Open the site on your device. On iPhone or iPad, open it in Safari and choose **Share → Add to Home Screen**. Leave **Open as Web App** enabled if Safari offers it. On supported versions of macOS, use **Safari → File → Add to Dock**.
+2. Open the installed app if you added it to your Home Screen or Dock. While connected, go to **Settings → Storage & downloads** and download the dictionary and the HSK bands you want. You can download one pack, select multiple packs, or use **Download all**.
+3. Wait for **Available offline** beside your packs and for the application shell to report that it is ready offline. Then open **Learn**.
+
+## Learn and review
+
+- **Sequenced practice.** In **Learn**, choose an HSK band and an activity. The first exercise opens immediately. Use **Check answer** for feedback, **Try again** to retry, or **Next** to move forward. The sequence runs from Exercise 1 to Exercise 1,000 and then loops. Each band has its own sequence for sentence interpretation, fill in the blank, sentence matching, and vocabulary recognition.
+- **Reading library and vocabulary list.** In **Learn**, use **Reading library** for full passages with questions, optional written pinyin, English translation, and grammar notes. Choose **Vocabulary list** to browse syllabus vocabulary or include earlier downloaded bands.
+- **Dictionary.** Search by simplified or traditional Chinese, pinyin, or English. Tap Chinese learning text for a word lookup, or select a longer span and choose **Look up selection**. The dictionary shows tone-marked pinyin, definitions, alternative readings, and examples when available. Exercise selection buttons are separate from text lookup.
+- **Saved vocabulary.** Open a definition and press **Save word**. Use **Saved** to search, filter, or sort your words, add notes, and open definitions. Use the **Mastery** menu in a definition to set your confidence level. **Saved → Vocabulary review** offers written recall for due words or any saved word.
+- **Mistakes and progress.** Use **Saved → Mistake review** to retry missed questions, including questions from removed packs. The **Progress** screen shows attempts, accuracy, completed readings, vocabulary mastery by HSK band, and links to resume recent readings.
+- **Personal reading.** Go to **Saved → Personal reading** to paste Chinese text, save it with a title and optional folder, and reopen it later. You can edit passages, look up Chinese, and highlight unfamiliar words.
+- **Appearance.** Go to **Settings → Appearance & reading** for **Light**, **Dark**, or **System** mode, Chinese font size, line spacing, and the default for written pinyin in passages.
+
+### Content coverage
+
+Seven downloadable HSK packs cover HSK 1–6 and the combined HSK 7–9 band. There are **1,000 practice-bank exercises per activity per band**, for **28,000 total**, plus the original exercises in 14 authored readings. The app includes 11,000 vocabulary rows from the November 2025 HSK examination syllabus transcription and an optional 124,188-entry CC-CEDICT dictionary. Practice-bank sentences come from Tatoeba, with estimated bands based on HSK vocabulary. [Dataset sources, licenses, and authoring](docs/content.md)
+
+## Manage downloads and updates
+
+Each resource can be downloaded, updated, or removed independently in **Settings → Storage & downloads**. The app shows the installed version and estimated storage use. Removing a pack frees its storage and keeps your personal progress, saved definitions, notes, and mistake history. Automatic pack downloads and updates are opt-in.
+
+1. While connected, go to **Settings → Application & privacy** and choose **Check for application updates**. If **Apply application update** appears, select it to load the new version.
+2. Go to **Settings → Storage & downloads** and choose **Check for content updates**, then **Update** beside the packs you want.
+3. Wait for **Available offline** before disconnecting. Use **Keep data on this device** if your browser supports persistent storage, and keep a backup in case the browser clears site data.
+
+## Back up, transfer, or reset your data
+
+Mandarin Studio stores study data on the device. The hosted site, local preview, different browsers, and installed web apps can have separate storage. To move your progress, use **Settings → Backup & restore**:
+
+- **Export backup** saves a JSON file with your personal data. Keep the file somewhere you can access later. On another device or browser, use **Import a JSON backup** and choose **Merge backup** to combine records or **Replace personal data** to restore over the current data. Download the packs you need on the destination.
+- **Reset progress** clears your personal study data and preferences while keeping downloaded packs.
+- **Reset application** clears your personal data and downloads. Open the browser or installed copy you want to reset, confirm the reset there, and use **Check for content updates** or reopen the app online to start downloading again.
 
 ## Run locally
+
+Install Node.js 24 with npm. Clone this repository or download and unzip it from GitHub. Open a terminal in the folder containing `package.json` and run:
 
 ```sh
 npm ci
@@ -10,25 +50,26 @@ npm run build
 npm run preview
 ```
 
-Open http://localhost:4173/. Under **Settings → Storage & downloads**, install the dictionary and the HSK levels you want. Use **Learn** to open a lesson or **Saved → Personal reading** to paste your own Chinese. Tap Chinese text for a word lookup or select a longer span and choose **Look up selection**. Exercise answers have their own selection buttons.
+Open [http://localhost:4173/](http://localhost:4173/) on the same computer. Leave the terminal running while you use the app and press **Ctrl+C** to stop the server. To preview the GitHub Pages subpath on macOS or Linux, run `PREVIEW_PREFIX=/mandarin-studio/ npm run preview` and open [http://localhost:4173/mandarin-studio/](http://localhost:4173/mandarin-studio/).
 
-`npm test` checks domain behavior and resource validation. `npm run test:browser` exercises the production PWA under a repository subpath. It uses installed Chromium when available. On other machines, install the browser with `npx playwright install chromium`. Use `BROWSER=webkit npm run test:browser` after installing Playwright WebKit.
+### Test and update content
 
-## Host on GitHub Pages
+- `npm run build` validates the resource catalog and builds the static site into `dist/`.
+- `npm test` checks lookup, progression data, backups, and pack validation.
+- `npm run test:browser` checks the built app at the site root and a repository subpath, including offline exercise navigation for all HSK bands. It uses system Chromium when available. Otherwise run `npx playwright install chromium` first. For WebKit, install it with `npx playwright install webkit` and run `BROWSER=webkit npm run test:browser`.
+- Follow the content guide to regenerate versioned packs with `npm run import:data`. Keep existing exercise IDs stable so saved attempts still match. [Content build and verification workflow](docs/content.md)
 
-In the repository, open **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**. Once the Pages workflow is on `main`, pushes to `main` trigger a build and deployment. To retry the first deploy, open **Actions → Deploy Mandarin Studio to GitHub Pages → Run workflow** and select `main`.
+## Deploy to GitHub Pages
 
-After the workflow succeeds, **Settings → Pages → Visit site** opens the published app. Studying at the hosted address uses separate browser storage from a local preview. To carry over progress, export a backup from the local app and import it in the hosted app.
+1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Merge the changes into `main`. The Pages workflow builds and publishes `dist/`. To run it manually, open **Actions → Deploy Mandarin Studio to GitHub Pages → Run workflow**, select `main`, and confirm. To retry a failed run, open it and choose **Re-run all jobs**.
+3. After the run succeeds, use **Settings → Pages → Visit site**. Anyone upgrading from an earlier deployment can follow the app and pack update steps above.
 
-## Install and use offline
-
-On a future HTTPS host, open the site in iPhone Safari and choose **Share → Add to Home Screen**. Launch the installed app and confirm its resources under **Settings → Storage & downloads**. Install packs while connected and confirm they show **Available offline** before going offline. The library, dictionary, practice, personal reading, review, progress, and backup tools can then use local resources.
-
-When a resource is removed, the app keeps saved definitions, notes, attempt snapshots, and personal progress. Export a JSON backup under **Backup & restore** and keep a copy outside the app. Browser storage is subject to quota and eviction, even for an installed app.
+[Pages workflow](.github/workflows/pages.yml) · [Deployment runs](https://github.com/StormMonarch/mandarin-studio/actions/workflows/pages.yml)
 
 ## Project documentation
 
-- [Implementation report and roadmap](docs/implementation.md)
 - [Architecture, storage, and release workflow](docs/architecture.md)
 - [Datasets, licenses, and content authoring](docs/content.md)
+- [Initial implementation report and manual iPhone checklist](docs/implementation.md)
 - [Changelog](CHANGELOG.md)
